@@ -76,9 +76,10 @@ Formato de cada entrada: propósito, variantes, estados, tokens usados, onde viv
 ### Dica
 
 - **Propósito:** ícone "i" com uma explicação num balão, no lugar de um parágrafo sempre à vista (pedido do usuário: tela com muito texto fica poluída). Nasceu na aba Marketing do cadastro (`PainelDaEtapa.dica` e títulos dos grupos).
-- **Props:** `texto` (uma ou duas frases), `className`.
+- **Props:** `texto` (uma ou duas frases), `gatilho` (`icone` padrão | `area`), `rotulo` (nome para leitor de tela no modo `area`), `className`.
 - **Comportamento:** abre ao passar o mouse, ao focar pelo teclado e ao tocar; fecha ao sair, com Esc ou tocando fora. Balão no `popover` nativo em modo `manual` (fica por cima de tudo, posição calculada perto do ícone, sem sair da tela), `role="tooltip"` ligado ao botão por `aria-describedby`. Área de toque de 44px com margem negativa (não empurra o título).
 - **Regra:** erro de campo nunca vai para a `Dica`; erro fica sempre visível.
+- **`gatilho="area"`:** sem o "i"; botão invisível cobre o item pai (`relative`), então passar o mouse (ou tocar) em qualquer parte do item abre o balão, logo abaixo dele. Quem usa dá o destaque no hover (nas especificações técnicas da página do projeto: item vira `bg-surface` + `shadow-md` e o ícone cresce 10%). Nasceu porque o "i" em cada item ficou poluído (pedido do usuário, 2026-11-29).
 - **Tokens:** `--color-surface`, `--color-border`, `--color-fg`, `--color-fg-muted`, `--shadow-md`, `--radius-md`, `--text-sm`.
 
 ### Eyebrow

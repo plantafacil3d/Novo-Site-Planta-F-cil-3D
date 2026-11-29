@@ -1,5 +1,6 @@
 import { useId } from 'react'
 
+import { Dica } from '@/components/ui/Dica'
 import { Icon, type IconName } from '@/components/ui/Icon'
 
 import { textosDeEspecificacao } from '../conteudo'
@@ -72,10 +73,27 @@ export function EspecificacoesTecnicas({ projeto }: { projeto: ProjetoDetalhe })
       </h2>
       <dl className="grid grid-cols-2 gap-6 rounded-lg bg-subtle p-6 sm:grid-cols-3 lg:grid-cols-6">
         {chaves.map((chave) => (
-          <div key={chave} className="flex flex-col items-start gap-2">
-            <Icon name={icones[chave]} className="size-6 text-primary" strokeWidth={1.5} />
+          // O item inteiro é o gatilho da Dica (`gatilho="area"`): no hover ele vira um cartão claro e
+          // o ícone cresce; o balão com a explicação abre logo abaixo. `-m-3 p-3`: o destaque ganha
+          // respiro sem mudar o lugar do conteúdo.
+          <div
+            key={chave}
+            className="group relative -m-3 flex flex-col items-start gap-2 rounded-md p-3 transition-[background-color,box-shadow] duration-250 ease-standard hover:bg-surface hover:shadow-md has-focus-visible:bg-surface has-focus-visible:shadow-md"
+          >
+            <Icon
+              name={icones[chave]}
+              className="size-6 text-primary transition-transform duration-250 ease-standard group-hover:scale-110"
+              strokeWidth={1.5}
+            />
             <div>
-              <dt className="text-xs text-fg-muted">{textosDeEspecificacao[chave].label}</dt>
+              <dt className="text-xs text-fg-muted">
+                {textosDeEspecificacao[chave].label}
+                <Dica
+                  gatilho="area"
+                  rotulo={textosDeEspecificacao[chave].label}
+                  texto={textosDeEspecificacao[chave].explicacao}
+                />
+              </dt>
               <dd className="font-semibold">{valorDe(chave, projeto)}</dd>
             </div>
           </div>

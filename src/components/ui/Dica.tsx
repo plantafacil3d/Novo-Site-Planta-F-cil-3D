@@ -12,6 +12,13 @@ const MARGEM_DA_TELA = 8
 type DicaProps = {
   /** O texto da explicação (curto: uma ou duas frases). */
   texto: string
+  /**
+   * `icone` (padrão): o "i" ao lado de um título. `area`: botão invisível que cobre o elemento pai
+   * (que precisa ser `relative`); o próprio item é o gatilho e quem o usa cuida do destaque no hover.
+   */
+  gatilho?: 'icone' | 'area'
+  /** Nome lido pelo leitor de tela no modo `area` (no `icone` é "Mais informações"). */
+  rotulo?: string
   className?: string
 }
 
@@ -22,7 +29,7 @@ type DicaProps = {
  * `manual`): fica por cima de tudo e não é cortado pela rolagem. O leitor de tela lê o texto como descrição do botão.
  * Erro de campo NUNCA vai para cá: erro precisa estar sempre visível.
  */
-export function Dica({ texto, className }: DicaProps) {
+export function Dica({ texto, gatilho = 'icone', rotulo, className }: DicaProps) {
   const balaoId = useId()
   const botaoRef = useRef<HTMLButtonElement>(null)
   const balaoRef = useRef<HTMLDivElement>(null)
@@ -66,7 +73,7 @@ export function Dica({ texto, className }: DicaProps) {
       <button
         ref={botaoRef}
         type="button"
-        aria-label="Mais informações"
+        aria-label={gatilho === 'area' ? rotulo : 'Mais informações'}
         aria-describedby={balaoId}
         // Só abre: no toque, o foco já abriu o balão e um "alternar" o fecharia no mesmo gesto.
         onClick={mostrar}
@@ -83,11 +90,13 @@ export function Dica({ texto, className }: DicaProps) {
         }}
         // Área de toque de 44px com o ícone de 16px: a margem negativa evita que ela empurre o texto ao lado.
         className={cn(
-          '-m-3.5 inline-flex size-11 shrink-0 cursor-help items-center justify-center rounded-full text-fg-muted transition-colors duration-150 ease-standard hover:text-fg',
+          gatilho === 'area'
+            ? 'absolute inset-0 cursor-help rounded-[inherit]'
+            : '-m-3.5 inline-flex size-11 shrink-0 cursor-help items-center justify-center rounded-full text-fg-muted transition-colors duration-150 ease-standard hover:text-fg',
           className,
         )}
       >
-        <Icon name="info" className="size-4" />
+        {gatilho === 'icone' && <Icon name="info" className="size-4" />}
       </button>
       <div
         ref={balaoRef}

@@ -4,7 +4,6 @@ import { Section } from '@/components/layout/Section'
 import { Carousel } from '@/components/shared/Carousel'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { cn } from '@/components/ui/cn'
 
 import {
   descreverProjeto,
@@ -24,20 +23,13 @@ function codigoDoProjeto(projeto: Projeto): string {
 }
 
 /** Card exclusivo desta seção: foto com a medida do terreno, nome curto, quartos/vagas/área e preço. */
-function CardVariacao({ projeto, atual }: { projeto: Projeto; atual: boolean }) {
+function CardVariacao({ projeto }: { projeto: Projeto }) {
   const terreno = formatarTerrenoCurto(projeto.larguraM, projeto.profundidadeM)
   const titulo = `${codigoDoProjeto(projeto)} · Terreno ${terreno}`
   const texto = descreverProjeto(projeto)
 
   return (
-    <article
-      className={cn(
-        'group relative overflow-hidden rounded-lg border bg-surface',
-        atual
-          ? 'border-primary'
-          : 'border-border shadow-sm transition-shadow duration-250 ease-standard hover:shadow-md',
-      )}
-    >
+    <article className="group relative overflow-hidden rounded-lg border border-border bg-surface shadow-sm transition-shadow duration-250 ease-standard hover:shadow-md">
       <div className="relative aspect-4/3 overflow-hidden">
         <Foto
           src={projeto.imagem.src}
@@ -46,19 +38,11 @@ function CardVariacao({ projeto, atual }: { projeto: Projeto; atual: boolean }) 
           sizes={SIZES_DO_CARD}
           quality={70}
           draggable={false}
-          className={cn(
-            'object-cover',
-            !atual && 'transition-transform duration-250 ease-standard group-hover:scale-105',
-          )}
+          className="object-cover transition-transform duration-250 ease-standard group-hover:scale-105"
         />
         <Badge size="md" className="absolute top-3 left-3">
           {terreno}
         </Badge>
-        {atual && (
-          <Badge variant="surface" className="absolute top-3 right-3">
-            Você está vendo
-          </Badge>
-        )}
       </div>
 
       <div className="p-4">
@@ -68,20 +52,16 @@ function CardVariacao({ projeto, atual }: { projeto: Projeto; atual: boolean }) 
         </p>
         <div className="mt-2.5 flex items-center justify-between gap-3">
           <p className="text-lg font-bold">{exibirPreco(projeto).atual}</p>
-          {atual ? (
-            <p className="text-sm text-fg-muted">Projeto atual</p>
-          ) : (
-            <Button
-              href={hrefProjeto(projeto)}
-              aria-label={`Ver detalhes de ${titulo}`}
-              draggable={false}
-              // `sm` fica abaixo dos 44px de toque; pode porque o link estica sobre o card todo.
-              size="sm"
-              className="after:absolute after:inset-0"
-            >
-              Ver detalhes
-            </Button>
-          )}
+          <Button
+            href={hrefProjeto(projeto)}
+            aria-label={`Ver detalhes de ${titulo}`}
+            draggable={false}
+            // `sm` fica abaixo dos 44px de toque; pode porque o link estica sobre o card todo.
+            size="sm"
+            className="after:absolute after:inset-0"
+          >
+            Ver detalhes
+          </Button>
         </div>
       </div>
     </article>
@@ -89,18 +69,19 @@ function CardVariacao({ projeto, atual }: { projeto: Projeto; atual: boolean }) 
 }
 
 /**
- * "Mesmo projeto, outros terrenos": a mesma casa em outros tamanhos de lote, do menor para o maior,
- * com o projeto aberto marcado. Sem outra variação além dele, a seção não aparece.
+ * "Mesmo projeto, outros terrenos": a mesma casa em outros tamanhos de lote, do menor para o maior.
+ * O projeto aberto não entra (o cliente já está nele). Sem outra variação, a seção não aparece.
  */
 export function VariacoesDoProjeto({
   projeto,
   variacoes,
 }: {
   projeto: Projeto
-  /** Já ordenadas (`ordenarVariacoes`), incluindo o próprio `projeto`. */
+  /** Já ordenadas (`ordenarVariacoes`); o próprio `projeto` pode vir junto e é tirado aqui. */
   variacoes: Projeto[]
 }) {
-  if (variacoes.length < 2) return null
+  const outras = variacoes.filter((variacao) => variacao.id !== projeto.id)
+  if (outras.length === 0) return null
 
   return (
     <Section
@@ -116,8 +97,8 @@ export function VariacoesDoProjeto({
         desktopColumns={4}
         dragToScroll
       >
-        {variacoes.map((variacao) => (
-          <CardVariacao key={variacao.id} projeto={variacao} atual={variacao.id === projeto.id} />
+        {outras.map((variacao) => (
+          <CardVariacao key={variacao.id} projeto={variacao} />
         ))}
       </Carousel>
     </Section>

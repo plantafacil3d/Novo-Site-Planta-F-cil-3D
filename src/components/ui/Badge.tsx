@@ -8,7 +8,7 @@ const badgeStyles = cva('inline-flex items-center rounded-sm px-2.5 py-1 font-se
     variant: {
       solid: 'bg-primary text-fg-inverse',
       /** Pílula branca sobre a foto, mais arredondada (e, no `sm`, um pouco mais alta) que os
-       *  outros selos (ex.: "Você está vendo" no card da variação do projeto). */
+       *  outros selos (ex.: selo claro sobre foto). */
       surface: 'rounded-md bg-surface text-fg',
       accent: 'bg-accent text-fg',
       success: 'bg-badge-success-bg text-badge-success-fg',
