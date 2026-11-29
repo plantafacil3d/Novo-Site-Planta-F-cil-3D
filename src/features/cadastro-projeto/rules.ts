@@ -1,9 +1,10 @@
 import type { ProjetoAdmin } from '@/features/admin'
 import { extensaoDe, formatarTamanho } from '@/services/upload/arquivos'
-import type { AcessoDoArquivo } from '@/types/envio'
+import type { AcessoDoArquivo, DestinoDeArquivo } from '@/types/envio'
 
 import { categoriasDoCadastro, etapasDoCadastro } from './catalogo'
 import type {
+  ArquivoACopiar,
   ArquivoCompletoDoBanco,
   ArquivoDoPayload,
   ArquivoEscolhido,
@@ -26,6 +27,7 @@ import type {
   PavimentoGravavel,
   PavimentoProjeto,
   PayloadProjeto,
+  PlanoDeCopia,
   ProjetoVinculado,
   SimNao,
   SituacaoDaEtapa,
@@ -145,6 +147,17 @@ export function gerarSlug(titulo: string): string {
     .slice(0, 100)
     .replace(/-+$/g, '')
 }
+
+/** Slug que o título pede (`projeto` se o título não tiver letra nem número). */
+export const slugDoTitulo = (titulo: string) => gerarSlug(titulo) || 'projeto'
+
+/** 1ª tentativa = o slug puro; depois `-2`, `-3`... (título repetido é normal). */
+export const tentativaDeSlug = (base: string, tentativa: number) =>
+  tentativa === 1 ? base : `${base.slice(0, 96)}-${tentativa}`
+
+/** O slug gravado já corresponde ao título (puro ou com `-2`, `-3`... por causa de repetidos)? */
+export const slugCorrespondeAoTitulo = (slug: string, base: string) =>
+  slug === base || new RegExp(`^${base.slice(0, 96)}-\\d+$`).test(slug)
 
 /**
  * Acrescenta um texto a uma lista (tags, itens incluídos): sem espaços nas pontas, sem `<` e `>`,
@@ -589,6 +602,97 @@ export function proximosNumerosLivres(quantidade: number, ocupados: ReadonlySet<
     if (!ocupados.has(numero)) livres.push(numero)
   }
   return livres
+}
+
+// ── Duplicar projeto ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Monta a cópia de um projeto: os mesmos dados com o título "Cópia de …", e ids novos para tudo
+ * que tem id próprio (complementares, pavimentos, itens da planta e arquivos), já religados entre si.
+ * As legendas das obras seguem a foto pelo id novo. As imagens mantêm o número que tinham no nome.
+ */
+export function planejarCopia(
+  original: CadastroCompletoDoBanco,
+  novoId: () => string,
+): PlanoDeCopia {
+  const idsDosComplementares = new Map(original.complementares.map((item) => [item.id, novoId()]))
+  const idsDosPavimentos = new Map(original.plantaHumanizada.map((item) => [item.id, novoId()]))
+
+  // Um arquivo preso a um complementar ou pavimento que não existe mais não entra na cópia.
+  const arquivos = original.arquivos.flatMap((origem) => {
+    const complementarId = origem.complementarId
+      ? idsDosComplementares.get(origem.complementarId)
+      : null
+    const pavimentoId = origem.pavimentoId ? idsDosPavimentos.get(origem.pavimentoId) : null
+    if (complementarId === undefined || pavimentoId === undefined) return []
+    return [{ origem, id: novoId(), complementarId, pavimentoId, numero: null as number | null }]
+  })
+  numerarCopias(arquivos)
+
+  const idsDosArquivos = new Map(arquivos.map((arquivo) => [arquivo.origem.id, arquivo.id]))
+  const cadastro: CadastroGravavel = {
+    ...original,
+    titulo: `Cópia de ${original.titulo}`.slice(0, LIMITES.tituloMax),
+    obrasClientes: original.obrasClientes.flatMap((obra) => {
+      const arquivoId = idsDosArquivos.get(obra.arquivoId)
+      return arquivoId ? [{ ...obra, arquivoId }] : []
+    }),
+  }
+
+  return {
+    cadastro,
+    complementares: original.complementares.map((item) => ({
+      ...item,
+      id: idsDosComplementares.get(item.id) as string,
+    })),
+    pavimentos: original.plantaHumanizada.map((pavimento) => ({
+      ...pavimento,
+      id: idsDosPavimentos.get(pavimento.id) as string,
+      itens: pavimento.itens.map((item) => ({ ...item, id: novoId() })),
+    })),
+    arquivos,
+  }
+}
+
+/** Cada imagem numerada mantém o número do original; sem número (ou repetido), ganha o próximo livre. */
+function numerarCopias(arquivos: ArquivoACopiar[]) {
+  const papeis = new Set(arquivos.map((arquivo) => arquivo.origem.papel))
+  for (const papel of papeis) {
+    if (!ehImagemComNumero(papel)) continue
+    const doPapel = arquivos.filter((arquivo) => arquivo.origem.papel === papel)
+    const ocupados = new Set<number>()
+    const semNumero: ArquivoACopiar[] = []
+    for (const arquivo of doPapel.sort((a, b) => a.origem.ordem - b.origem.ordem)) {
+      const numero = numeroDoCaminho(arquivo.origem.caminho)
+      if (numero !== null && !ocupados.has(numero)) {
+        ocupados.add(numero)
+        arquivo.numero = numero
+      } else {
+        semNumero.push(arquivo)
+      }
+    }
+    const livres = proximosNumerosLivres(semNumero.length, ocupados)
+    semNumero.forEach((arquivo, indice) => (arquivo.numero = livres[indice] ?? null))
+  }
+}
+
+/** Onde a cópia do arquivo fica no projeto novo: mesmo padrão de nome de um envio comum. */
+export function destinoDaCopia(
+  projetoId: string,
+  arquivo: ArquivoACopiar,
+  dados: DadosDoNomeDaImagem,
+): DestinoDeArquivo {
+  const { papel, caminho } = arquivo.origem
+  const extensao = extensaoDe(caminho)
+  const novoCaminho = ehImagem(papel)
+    ? caminhoDaImagem(
+        projetoId,
+        papel,
+        nomeDaImagem(papel, dados, arquivo.numero, sufixoDaImagem(arquivo.id)),
+        extensao,
+      )
+    : caminhoDoArquivo(projetoId, papel, arquivo.id, extensao)
+  return { acesso: acessoDoPapel(papel), caminho: novoCaminho }
 }
 
 /**

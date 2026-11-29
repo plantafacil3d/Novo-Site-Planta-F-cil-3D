@@ -46,6 +46,7 @@ Formato de cada entrada: propósito, variantes, estados, tokens usados, onde viv
 - **Propósito:** perguntas que abrem e fecham (FAQ). `<details>` nativo: funciona sem JavaScript, teclado de graça e o texto já vem no HTML (SEO). Recebe `items: { title, content, defaultOpen? }[]` — `defaultOpen` deixa aquele item já expandido ao carregar (`open` nativo do `<details>`).
 - **Variante `tone`:** `default` (padrão, claro) e `inverse` (fundo `bg-inverse`, texto `fg-inverse`, para landing com tema escuro próprio, ex.: FAQ e "Destaque-se no mercado" do curso Unreal 5.6).
 - **Prop `icon`:** `plus-minus` (padrão) ou `chevron` (uma seta que gira 90° ao abrir) — nasceu no curso Unreal 5.6, cuja referência visual usa seta em vez de +/−.
+- **Prop `exclusive`:** só uma pergunta aberta por vez (abrir uma fecha a outra). Usa o atributo `name` do `<details>` com um id do grupo: o navegador cuida, sem JavaScript. Desligada por padrão; nasceu nas perguntas frequentes da página de afiliados.
 - **Prop `className`:** aplicada na lista (`<ul>`); junto de seletores `[&_details]:`, sobrescreve cor/borda de cada item quando `tone` não é específico o bastante (ex.: o cinza-chumbo do accordion "Destaque-se no mercado", diferente do `bg-inverse` padrão).
 - **Estados:** fechado (ícone `+` ou seta parada), aberto (ícone `−` ou seta girada), hover (`bg-tint`, mesmo verdinho do botão `ghost`; no `inverse`, `fg-inverse/10`), foco.
 - **Tokens:** `--color-border`, `--color-surface`, `--color-fg-muted`, `--color-tint`, `--color-inverse`, `--color-fg-inverse`, `--radius-md`.
@@ -55,7 +56,7 @@ Formato de cada entrada: propósito, variantes, estados, tokens usados, onde viv
 - **Propósito:** único ponto que conhece a biblioteca de ícones (`lucide-react`). `<Icon name="search" />`, decorativo (`aria-hidden`), 20px por padrão (`className="size-6"` para mudar).
 - **Marcas** (WhatsApp, Instagram, YouTube, Facebook) não existem no Lucide: SVG próprio em `ui/icons/brand.tsx`, mesmo formato de traço.
 - **Bandeiras** (`flag-us`, `flag-br`, `flag-es`, `flag-fr`, `flag-it`, `flag-de`, `flag-ru`, `flag-jp`, `flag-cn`) também são SVG próprio, em `ui/icons/flags.tsx`: cor própria (não `currentColor`), como o "G" do Google — emoji de bandeira não renderiza como cor no Chrome/Windows, some e vira sigla (ex.: "US").
-- **Novo ícone:** adicione ao registro em `Icon.tsx`; o tipo `IconName` se atualiza sozinho. `star` (estrela, do Lucide) nasceu nos comentários dos depoimentos: cheia com `fill-current` na classe, vazia sem ela. `arrow-up-right` (↗) nasceu no "Ver oferta" dos produtos: link que abre outro site em nova aba.
+- **Novo ícone:** adicione ao registro em `Icon.tsx`; o tipo `IconName` se atualiza sozinho. `star` (estrela, do Lucide) nasceu nos comentários dos depoimentos: cheia com `fill-current` na classe, vazia sem ela. `arrow-up-right` (↗) nasceu no "Ver oferta" dos produtos: link que abre outro site em nova aba. `circle-x` (x num círculo) nasceu nas regras "O que não é permitido" da página de afiliados, par do `circle-check`. `chevron-up` nasceu nas setas de ordem (subir/descer) do painel de afiliados, par do `chevron-down`.
 
 ### Avatar
 
@@ -115,6 +116,7 @@ Formato de cada entrada: propósito, variantes, estados, tokens usados, onde viv
 
 - **Propósito:** área tracejada para escolher arquivos (imagens, PDF, ZIP). O `<input type="file">` fica invisível por cima de tudo, então clicar, o teclado e arrastar arquivos para dentro funcionam nativamente. Não valida nada: entrega os arquivos escolhidos em `onFiles(arquivos)` e quem usa confere tipo e tamanho. Depois de escolher, limpa a seleção (dá para enviar de novo o mesmo arquivo).
 - **Props:** `label` (texto principal e nome acessível), `hint?`, `invalid?`, `onFiles`, mais as do `<input>` (`accept`, `multiple`, `id`, `disabled`, `aria-describedby`).
+- **Prop `appearance`:** `area` (padrão, a área tracejada) ou `button`: um botão com o visual do `Button` `secondary` (usa `buttonStyles`, exportado do `Button`) e ícone `upload`, para trocar algo que já aparece na tela. Nasceu no "Alterar foto" sobre a foto do topo do painel de afiliados.
 - **Estados:** repouso, hover, foco (anel no contorno, via `has-[:focus-visible]`), erro (`invalid`), disabled.
 - **Tokens:** `--color-border-strong` (borda tracejada), `--color-danger`, `--color-surface`, `--color-subtle` (hover), `--color-ring`, `--radius-lg`.
 
@@ -179,6 +181,7 @@ Trilha "Início › Projetos › Sobrados › Projeto" (`<nav aria-label>` + `<o
   - `value` + `onValueChange`: aba controlada por quem usa (botões Anterior/Próxima). Quando a troca vem de fora, o foco vai para o painel novo e a tela volta ao topo dele.
   - `items[].status`: marcador ao lado do nome. `complete` (círculo `--color-accent` com check `--color-fg`, mais "(completa)" para leitor de tela), `pending` (círculo vazio com borda `--color-border-strong`, "(pendente)") e `optional` (texto "Opcional").
   - `footer`: conteúdo abaixo dos painéis, na mesma coluna (botões de navegação e de salvar).
+  - `appearance="segmented"` (só na horizontal): as abas ficam juntas numa pílula — borda `--color-border`, fundo `--color-subtle`, `p-1`, `--radius-lg` —, centralizada; no celular ocupa a largura toda, com abas de mesma largura. Inativa em `--color-fg-muted` (hover `--color-fg`), ativa igual ao padrão. Nasceu no seletor de idiomas da página de afiliados.
 
 ### Pagination (`navigation/`)
 
@@ -198,12 +201,17 @@ Container de seção: título (h2), subtítulo, link "Ver todos" e conteúdo. Va
 
 - **Prop `eyebrow`:** rótulo em caixa alta acima do título: `Eyebrow` `onLight` nos fundos claros e `onDark` no `inverse`. Nasceu em "Mesmo projeto, outros terrenos".
 - **Prop `contentSpacing`:** distância entre o cabeçalho e o conteúdo: `default` (32px) ou `tight` (24px, conteúdo mais perto do subtítulo; "Mesmo projeto, outros terrenos").
+- **Prop `width`:** `default` (`max-w-content`) ou `narrow` (`max-w-3xl`, ~820px: coluna de leitura para listas e textos longos). **Prop `align`:** `start` (padrão: título à esquerda, "Ver todos" à direita) ou `center` (cabeçalho centralizado). **Prop `id`:** âncora da seção (ex.: `#links`); com ela, a seção ganha `scroll-mt-4`. As três nasceram na página de afiliados.
 
 ### SecaoDestacada (`layout/`)
 
 Seção dentro de uma moldura tracejada violeta (`border-2 border-dashed border-highlight`, `rounded-highlight`) com um selo sobre a borda, no canto esquerdo (fundo `--color-highlight`, texto `--color-highlight-fg`, Poppins 12px negrito em caixa alta, centrado na linha da borda). Mesma ideia do `Section` (título h2, subtítulo, conteúdo), mas a moldura envolve também o título, então é um componente à parte. Props: `selo`, `title`, `subtitle?`, `children`. Fundo `--color-page`, mesmo respiro vertical do `Section`. Nasceu em `PreviasDoProjeto` e passou para cá quando `DepoimentosDeClientes` pediu o mesmo. Server Component (só `useId`). Não decide se aparece: quem usa devolve `null` antes, quando não há conteúdo.
 
 ## Compartilhados (`components/shared/`)
+
+### Foto
+
+Substitui o `next/image` em **todo** o site (o ESLint bloqueia importar `next/image` direto). Mesmas props. Se o `src` for a URL pública do Storage, troca por `/fotos/<bucket>/<arquivo>` (`enderecoDaFotoOriginal`): o otimizador lê a original pelo nosso site, que a busca no Supabase uma vez só, em vez de uma vez por tamanho gerado. Import estático, `blob:` e outros sites passam sem mudança. Com `unoptimized` (tela cheia), entrega a original pelo mesmo endereço. Não muda tamanho, qualidade nem visual.
 
 ### Logo
 
@@ -333,7 +341,7 @@ Setas Anterior/Próxima dos visualizadores em tela cheia (`Lightbox`, `Visualiza
 
 ### VisualizadorDeVideo
 
-`'use client'`. Vídeo (YouTube/Vimeo) em tela cheia dentro de um `Modal` `immersive`, no mesmo visual do `Lightbox`: fundo escurecido e desfocado, player centralizado (16:9, até `max-w-5xl`, cantos arredondados) e botão de fechar no canto da tela, fora de cima do vídeo. Clicar no escuro em volta fecha. Props: `src`, `open`, `onClose`, `label`. O player entra "limpo" (`embedDeVideo` com `hideControls`: sem barra de controles, sem sugestões e com a marca reduzida) e **com som**, porque só nasce depois do clique em "Assistir vídeo" (`mute: false`). Usado por `MediaGallery` e `VideoBanner`.
+`'use client'`. Vídeo (YouTube/Vimeo) em tela cheia dentro de um `Modal` `immersive`, no mesmo visual do `Lightbox`: fundo escurecido e desfocado, player centralizado (16:9, até `max-w-5xl`, cantos arredondados) e botão de fechar no canto da tela, fora de cima do vídeo. Clicar no escuro em volta fecha. Props: `src`, `open`, `onClose`, `label`. O player entra "limpo" (`embedDeVideo` com `hideControls`: sem barra de controles, sem sugestões e com a marca reduzida) e **com som**, porque só nasce depois do clique em "Assistir vídeo" (`mute: false`). Usado por `MediaGallery`, `VideoBanner` e `VideoComMiniatura`.
 
 ### MediaGallery
 
@@ -347,6 +355,9 @@ Setas Anterior/Próxima dos visualizadores em tela cheia (`Lightbox`, `Visualiza
 - **Usado em:** `GaleriaPlantaHumanizada` (feature `projetos`), acionado por um `IconButton` (ícone `maximize`, canto superior esquerdo da imagem) — não o `Button` com texto do `MediaGallery`: sobre a planta (fundo claro, poucos elementos), o botão preto sólido chamava mais atenção que a própria planta; o círculo branco discreto, no mesmo estilo das setas que já ficam sobre essa imagem, resolveu.
 - **Tokens:** `--color-inverse-strong`, `--color-inverse`, `--color-fg-inverse`.
 
+### VideoComMiniatura
+
+`'use client'`. Vídeo do YouTube "leve": só a miniatura do próprio YouTube (16:9, `rounded-lg`) com uma pílula "Assistir vídeo" **no canto de baixo à esquerda** (`bg-surface`, `shadow-lg`, 44px de altura, círculo `bg-primary` com o ícone `play` preenchido); hover: miniatura com zoom leve e a pílula cresce. Sem véu escuro e nada no centro: a miniatura pode ter texto ou arte no meio (pedido do usuário, 2026-11-29). Ao clicar, o vídeo abre **grande no `VisualizadorDeVideo`** (fundo `--color-overlay-strong` desfocado, com som, modo limpo): o usuário pediu destaque sem precisar maximizar (2026-11-29). Nada do YouTube carrega antes do clique. Miniatura `maxresdefault` com reserva `hqdefault` se falhar (`miniaturaDoYoutube`). Props: `codigo` (11 letras, de `codigoDoYoutube`), `titulo`, `sizes`, `priority?`, `className?`. Nasceu no topo da página de afiliados (2026-11-29).
 ### VideoBanner
 
 `'use client'`. Bloco escuro arredondado com imagem ao fundo, título, texto e um grande play (`IconButton` `lg`) que abre o vídeo no `VisualizadorDeVideo`. Selo de duração opcional (`Badge`). Hover: imagem de fundo dá zoom leve (`scale-105`), mesmo padrão dos cards de projeto.
@@ -456,6 +467,22 @@ Site traduzido pelo widget gratuito do Google Translate (Website Translator), es
 - `EditorDeOpcoes` (painel): "Editar categorias" / "Editar ambientes" (`Button` `ghost` com `pencil`) abaixo do campo, no próprio formulário de produto. Abre **no lugar, sem janela flutuante**, um bloco `bg-subtle` com `Input` + "Adicionar" (Enter também adiciona) e a lista (linhas `bg-surface`, "N produtos" em `text-xs` `fg-muted`, lixeira `IconButton` `quiet`). Apagar confirma com `DialogoDeConfirmacao`; categoria em uso fica com a lixeira desativada. O que é criado já vem marcado/escolhido no produto. Ambientes são opcionais.
 - `TabelaProdutosAdmin` (ações no `DropdownMenu`, como a tabela de projetos) e `ProdutosDoProjeto` (lista da aba Decoração, com alça `grip` para arrastar): mesmos padrões da tabela de Projetos e da aba Variações (linhas com borda, `IconButton` `quiet`, `Badge` `neutral` para "Inativo").
 - **Sem token novo.**
+
+## Afiliados (`features/afiliados/components/` e `views/afiliados/`)
+
+Página `/afiliados`, feita a partir de `referencias/pagina-afiliados-layout-atual.html` (2026-11-26). Usa `Section` (`width="narrow"`, `align="center"`), `Tabs` `segmented`, `Accordion`, `Button`, `Eyebrow` e `Foto`. **Sem token novo.**
+
+- `LinksDeAfiliacao`: seletor de idiomas do material (`Tabs` `segmented`; some com um idioma só) + lista em cartão (`--color-surface`, borda `--color-border`, `--radius-lg`, linhas separadas por borda). Cada linha é um link em nova aba: título semibold e "Afiliar-me →" em `--color-accent-muted`; hover com fundo `--color-tint` e a seta anda 4px. No celular fica só a seta (o texto continua para leitor de tela). Sem idioma, não renderiza.
+- `QuadroDeRegras`: cartão com título (h3 com linha embaixo) e lista ou parágrafos. Tons: `permitido` (`circle-check` em `--color-success-solid`), `proibido` (`circle-x` em `--color-danger-solid`; item com `destaque` em negrito), `neutro` e `importante` (fundo `--color-warning-subtle`, borda `--color-warning-border`).
+- `ExemploDeUso`: faixa com borda esquerda de 4px dentro de um quadro: `certo` (`--color-success-subtle` + `--color-success-solid`) ou `errado` (`--color-danger-subtle` + `--color-danger-solid`).
+- **Painel (`features/afiliados-cadastro/components/`)**, menu "Afiliados" (ícone `users`, depois de "Vendas"), mesmos padrões de Produtos, **sem janela flutuante**:
+  - `CartaoFotoDoTopo`: cartão branco com a **miniatura** da foto atual (16:10, 288px, `max-w-72`; `Badge` `surface` "Foto padrão" quando não há) e o `FileInput` `appearance="button"` "Alterar foto" **sobre a própria foto**, no canto de baixo (`shadow-md`). Com foto escolhida, `Button` `ghost` "Usar a foto padrão" abaixo da miniatura. A miniatura nasceu grande (576px) e o usuário pediu menor: no painel ela só serve para reconhecer a foto. `Alert` com o resultado. Título com `Dica`.
+  - `CartaoVideoDoTopo`: ao lado do cartão da foto (empilha abaixo de `lg`). `Field` + `Input` "Link do YouTube", "Texto de incentivo (opcional)" (contador /160) e `Select` "Mostrar no topo" (Vídeo quando houver link / Foto); prévia 16:9 de 288px com a miniatura (sem link válido: ícone `play` em `bg-subtle`). Salvar no rodapé; `Alert` com o resultado. Título com `Dica`.
+  - `ListaDeIdiomasAdmin`: `Table` com setas de ordem (`IconButton` `quiet` `chevron-up`/`chevron-down`, gravam na hora), nome **clicável** (atalho para a página do idioma, como o título na tabela de Projetos: sublinha no hover, alvo de 44px), "N links" e `DropdownMenu` Editar/Excluir; excluir confirma no `DialogoDeConfirmacao`. Sem idiomas: `EmptyState` (`languages`).
+  - `CadastroDeIdioma` (`/admin/afiliados/novo` e `/<id>/editar`): cartão branco com "Nome do idioma" e o grupo "Links" (`Dica` explica o colar), Cancelar/Salvar no rodapé, volta à lista com `?salvo=1`.
+  - `EditorDeLinks`: cada link é uma linha `bg-subtle` com borda, `Input` Título + `Input` Link (rótulos só para leitor de tela; o placeholder diz o que é), setas e lixeira `IconButton` `quiet`; empilha no celular. **Colar** (Ctrl+V) um texto com título e link, em qualquer dos dois campos, separa sozinho (`separarTitulosELinks` em `rules.ts`); várias linhas viram várias linhas. "Adicionar link" (`secondary`, `plus`). Linhas vazias são ignoradas ao salvar.
+  - `ColarLista`: botão `secondary` "Colar lista" (ícone `copy`) no topo do grupo Links. Abre **no lugar** (sem janela flutuante) um bloco `bg-subtle` com `Textarea` (um título e um link por linha; o placeholder mostra o formato) e "Adicionar links" (`secondary`) / "Cancelar" (`ghost`). Os links entram no fim da lista; texto sem link mostra o erro no campo; depois, `Alert` de sucesso com quantos entraram.
+- `HeroAfiliados` e `PassosDoPrograma` (`views/afiliados/`, só esta página): topo `bg-subtle` com texto + foto 16:10 (a do painel ou `FOTO_PADRAO_DO_TOPO`) **ou**, quando o painel tem link e escolheu "Vídeo", o `VideoComMiniatura` com o texto de incentivo abaixo (`text-sm` `font-medium` `text-fg-muted`, centralizado); e faixa dos 3 passos com número em círculo e linha fina entre eles (empilhados no celular).
 
 ## Registro
 

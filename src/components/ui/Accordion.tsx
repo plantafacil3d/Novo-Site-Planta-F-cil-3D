@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 
 import { cn } from './cn'
 import { Icon } from './Icon'
@@ -9,6 +9,11 @@ type AccordionProps = {
   tone?: 'default' | 'inverse'
   /** `chevron` (seta que gira 90°) no lugar do padrão +/−, para seguir uma referência visual. */
   icon?: 'plus-minus' | 'chevron'
+  /**
+   * Só uma pergunta aberta por vez: abrir uma fecha a outra. Usa o `name` do `<details>` (o próprio
+   * navegador cuida disso, sem JavaScript). Nasceu nas perguntas frequentes da página de afiliados.
+   */
+  exclusive?: boolean
   /** Sobrescreve cor/borda de cada item (ex.: `[&_details]:bg-[...]`), quando `tone` não basta. */
   className?: string
 }
@@ -21,15 +26,18 @@ export function Accordion({
   items,
   tone = 'default',
   icon = 'plus-minus',
+  exclusive = false,
   className,
 }: AccordionProps) {
   const inverse = tone === 'inverse'
+  const grupo = useId()
 
   return (
     <ul className={cn('flex flex-col gap-3', className)}>
       {items.map((item) => (
         <li key={item.title}>
           <details
+            name={exclusive ? grupo : undefined}
             open={item.defaultOpen}
             className={cn(
               'group rounded-md border',

@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useState } from 'react'
 
 import { embedDeVideo } from '@/components/shared/videoEmbed'
@@ -53,7 +53,7 @@ export function VideoEmbed({
       aria-label={title}
       className={`group relative block overflow-hidden rounded-lg bg-[var(--course-bg-elevated)] ${aspectClassName} ${className ?? ''}`}
     >
-      <Image
+      <Foto
         src={thumbnail}
         alt=""
         fill

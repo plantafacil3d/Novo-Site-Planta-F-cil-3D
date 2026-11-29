@@ -1,7 +1,6 @@
 import type {
   ArquivoDeProjeto,
   ConsultaProjetosAdmin,
-  NovoProjetoAdmin,
   ProjetoAdmin,
   StatusProjeto,
 } from '@/features/admin'
@@ -22,8 +21,6 @@ export interface ProjetoAdminRepository {
   listar(consulta: ConsultaProjetosAdmin): Promise<Pagina<ProjetoAdmin>>
   /** Só devolve os que existem; ids desconhecidos são ignorados. */
   buscarPorIds(ids: string[]): Promise<ProjetoAdmin[]>
-  /** Cria projetos novos e devolve quantos foram criados. O código de cada um é gerado pelo banco. */
-  criar(projetos: NovoProjetoAdmin[]): Promise<number>
   /** Devolve quantos projetos mudaram de status. */
   definirStatus(ids: string[], status: StatusProjeto): Promise<number>
   /**
@@ -36,6 +33,11 @@ export interface ProjetoAdminRepository {
 
   /** Cria o projeto como rascunho. Lança `conflito` se o slug já existe. */
   criarCadastro(cadastro: CadastroGravavel, slug: string): Promise<ProjetoCriado>
+  /**
+   * Troca o slug, só se o projeto ainda é rascunho (publicado tem link fixo). Lança `conflito` se o
+   * slug já existe; projeto publicado ou inexistente fica como está.
+   */
+  trocarSlugDoRascunho(id: string, slug: string): Promise<void>
   /** Atualiza os dados do projeto (o slug e o status não mudam). Lança `dados_invalidos` se ele não existe. */
   atualizarCadastro(id: string, cadastro: CadastroGravavel): Promise<void>
   /** Cadastro completo do projeto (dados, complementares e arquivos), para a tela de edição. `null` se não existir. */

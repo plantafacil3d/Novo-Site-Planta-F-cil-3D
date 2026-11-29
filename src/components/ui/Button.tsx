@@ -8,7 +8,8 @@ import { Icon, type IconName } from './Icon'
 // Verde vivo com texto preto: para fundos escuros, onde o botão preto não apareceria.
 const onDarkStyles = 'bg-accent text-fg hover:bg-accent-hover'
 
-const buttonStyles = cva(
+/** Visual do botão, para quem precisa parecer um `Button` sem ser um (ex.: `FileInput` em forma de botão). */
+export const buttonStyles = cva(
   'inline-flex items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap transition-colors duration-150 ease-standard disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
   {
     variants: {

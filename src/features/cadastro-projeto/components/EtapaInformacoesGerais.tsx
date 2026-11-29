@@ -17,9 +17,8 @@ import { PainelDaEtapa } from './PainelDaEtapa'
 /** Aba 1: título, preços, categoria, estilo, descrições, tags e vídeo. */
 export function EtapaInformacoesGerais({ form }: { form: FormularioProjetoApi }) {
   const { dados, slugAtual, erroDe, campoTexto, campoNumero, campoPreco, campoCodigoYoutube } = form
-  // Num projeto novo, o slug ainda não existe: mostra a prévia de como vai nascer. Num projeto já
-  // existente, o endereço é fixo desde a criação (editar o título não muda o link) — mostra o real
-  // gravado, não um recálculo, para a tela nunca sugerir uma mudança que não vai acontecer.
+  // Projeto novo ou rascunho: o slug acompanha o título, então mostra a prévia ao vivo. Publicado: o
+  // endereço é fixo (editar o título não muda o link) — mostra o gravado, não um recálculo.
   const slug = slugAtual ?? gerarSlug(dados.titulo)
   const resumoAbaixoDoMinimo = dados.resumo.length < LIMITES.resumoMin
 
@@ -56,8 +55,8 @@ export function EtapaInformacoesGerais({ form }: { form: FormularioProjetoApi })
         htmlFor="campo-slug"
         hint={
           slugAtual
-            ? 'Definido quando o projeto foi criado. Não muda se você editar o título — assim, links já compartilhados continuam funcionando.'
-            : 'Gerado automaticamente a partir do título. É a parte final do link do projeto.'
+            ? 'Fixo desde a publicação. Não muda se você editar o título — assim, links já compartilhados continuam funcionando.'
+            : 'Acompanha o título enquanto o projeto for rascunho. Se já existir, ganha -2, -3...'
         }
       >
         <Input id="campo-slug" value={slug} readOnly className="bg-subtle text-fg-muted" />

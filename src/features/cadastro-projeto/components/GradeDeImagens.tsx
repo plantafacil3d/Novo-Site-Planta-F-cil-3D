@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useState, type KeyboardEvent, type ReactNode } from 'react'
 
 import { Button } from '@/components/ui/Button'
@@ -93,7 +93,7 @@ export function GradeDeImagens<T extends ImagemProjeto>({
               {...(podeArrastar ? itemProps(imagem.id) : {})}
             >
               <div className="relative aspect-4/3 bg-subtle">
-                <Image
+                <Foto
                   src={imagem.url}
                   alt={`Prévia de ${imagem.nomeArquivo}`}
                   fill

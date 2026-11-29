@@ -26,7 +26,7 @@ export default async function EditarProjetoPage({ params }: EditarProjetoPagePro
     <ProjetoFormAdminView
       projetoId={idValido.data}
       projetoInicial={projeto.dados}
-      slugAtual={projeto.slug}
+      slugAtual={projeto.slugFixo ?? undefined}
     />
   )
 }

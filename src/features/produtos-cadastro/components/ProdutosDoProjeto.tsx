@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useId, useState, type ReactNode } from 'react'
 
 import { Alert } from '@/components/ui/Alert'
@@ -45,7 +45,7 @@ function LinhaDoProduto({
         </button>
       )}
       <span className="relative size-12 shrink-0 overflow-hidden rounded-md border border-border bg-surface">
-        <Image src={produto.fotoUrl} alt="" fill sizes="48px" className="object-contain" />
+        <Foto src={produto.fotoUrl} alt="" fill sizes="48px" className="object-contain" />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-sm font-medium">{produto.nome}</span>

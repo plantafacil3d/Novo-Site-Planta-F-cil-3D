@@ -53,6 +53,7 @@ Regra geral em `SKILL.md` §3.1. No adapter Supabase:
 - O banco guarda o **path/key** do arquivo, nunca a URL completa do Supabase. Assim, trocar de storage não exige reescrever dados.
 - Conteúdo restrito: bucket privado + signed URL, com policies no bucket.
 - Imagens do Supabase exibidas com `next/image` exigem o domínio em `images.remotePatterns` no `next.config`.
+- Toda imagem usa o `Foto` (`components/shared/Foto.tsx`), nunca `next/image` direto (o ESLint bloqueia). Ele faz o otimizador ler a foto do Storage por `/fotos/...` (rota do site, cópia guardada por 1 ano), então cada foto sai do Supabase uma vez por deploy, não uma vez por tamanho. `images.maximumDiskCacheSize` fica fixo no `next.config` para a cópia não ser apagada cedo.
 
 ### Auth (se usado)
 

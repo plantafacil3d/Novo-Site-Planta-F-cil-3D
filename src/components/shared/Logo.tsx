@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import Link from 'next/link'
 
 type LogoProps = {
@@ -15,14 +15,14 @@ export function Logo({ nome, tagline, tone = 'inverse' }: LogoProps) {
   if (!inverse) {
     return (
       <Link href="/" aria-label={`${nome}: página inicial`} className="inline-flex items-center">
-        <Image
+        <Foto
           src="/images/logo/Logo_03.png"
           alt={nome}
           width={2248}
           height={765}
           className="h-8 w-auto sm:hidden"
         />
-        <Image
+        <Foto
           src="/images/logo/logo_02.png"
           alt={nome}
           width={2508}
@@ -39,7 +39,7 @@ export function Logo({ nome, tagline, tone = 'inverse' }: LogoProps) {
       aria-label={`${nome}: página inicial`}
       className="inline-flex flex-col items-start gap-1"
     >
-      <Image
+      <Foto
         src="/images/sobre/logo-fundo-escuro.png"
         alt={nome}
         width={2685}

@@ -105,18 +105,22 @@ export class SupabaseFileStorage implements FileStorage {
   async lerPublico({ acesso, caminho }: DestinoDeArquivo): Promise<ArquivoPublico | null> {
     if (acesso === 'privado') return null
     const url = await this.urlPublica({ acesso, caminho })
-    // `force-cache` guarda a resposta no servidor (só as de status 200): cada foto sai do Storage uma
-    // vez e os pedidos seguintes, de qualquer visitante, vêm da cópia. Os arquivos têm nome único, então
-    // um prazo de 1 ano não serve foto velha no lugar da nova.
-    const resposta = await fetch(url, {
-      cache: 'force-cache',
-      next: { revalidate: CACHE_DA_COPIA_SEGUNDOS },
-      signal: AbortSignal.timeout(PRAZO_DA_LEITURA_MS),
-    })
-    if (!resposta.ok) return null
-    const conteudo = await resposta.arrayBuffer()
-    if (conteudo.byteLength > TAMANHO_MAXIMO_PUBLICO) return null
-    return { conteudo, tipo: resposta.headers.get('content-type') ?? 'application/octet-stream' }
+    // Pedidos simultâneos da mesma foto (vários tamanhos da mesma página chegam juntos) esperam o mesmo
+    // download: sem isso, cada um achava a cópia ainda vazia e baixava a foto de novo do Storage.
+    // Cada um recebe a sua cópia dos bytes, para nenhuma resposta mexer na de outra.
+    let leitura = leiturasEmAndamento.get(url)
+    if (!leitura) {
+      leitura = baixarPublico(url).finally(() => leiturasEmAndamento.delete(url))
+      leiturasEmAndamento.set(url, leitura)
+    }
+    const arquivo = await leitura
+    return arquivo && { ...arquivo, conteudo: arquivo.conteudo.slice(0) }
+  }
+
+  async copiar({ acesso, caminho }: DestinoDeArquivo, caminhoNovo: string): Promise<void> {
+    // A cópia roda dentro do próprio Storage: o arquivo não passa pelo servidor do site.
+    const { error } = await (await armazem(acesso)).copy(caminho, caminhoNovo)
+    if (error) throw traduzir(error)
   }
 
   async remover(destinos: DestinoDeArquivo[]): Promise<void> {
@@ -133,4 +137,22 @@ export class SupabaseFileStorage implements FileStorage {
       }
     }
   }
+}
+
+/** Downloads de arquivo público em andamento, por endereço (some da lista quando termina). */
+const leiturasEmAndamento = new Map<string, Promise<ArquivoPublico | null>>()
+
+async function baixarPublico(url: string): Promise<ArquivoPublico | null> {
+  // `force-cache` guarda a resposta no servidor (só as de status 200): cada foto sai do Storage uma
+  // vez e os pedidos seguintes, de qualquer visitante, vêm da cópia. Os arquivos têm nome único, então
+  // um prazo de 1 ano não serve foto velha no lugar da nova.
+  const resposta = await fetch(url, {
+    cache: 'force-cache',
+    next: { revalidate: CACHE_DA_COPIA_SEGUNDOS },
+    signal: AbortSignal.timeout(PRAZO_DA_LEITURA_MS),
+  })
+  if (!resposta.ok) return null
+  const conteudo = await resposta.arrayBuffer()
+  if (conteudo.byteLength > TAMANHO_MAXIMO_PUBLICO) return null
+  return { conteudo, tipo: resposta.headers.get('content-type') ?? 'application/octet-stream' }
 }

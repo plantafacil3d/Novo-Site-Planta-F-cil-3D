@@ -16,6 +16,11 @@ type TabsProps = {
   items: TabItem[]
   /** `vertical`: menu ao lado do conteúdo a partir de `lg` (faixa rolável no celular). */
   orientation?: 'horizontal' | 'vertical'
+  /**
+   * `segmented`: abas juntas numa pílula com borda, centralizada (largura total no celular), como um
+   * seletor. Só na horizontal. Nasceu no seletor de idiomas da página de afiliados.
+   */
+  appearance?: 'default' | 'segmented'
   /** Aba ativa, para quem controla as abas de fora (ex.: botões "Anterior" e "Próxima etapa"). */
   value?: string
   onValueChange?: (id: string) => void
@@ -58,6 +63,7 @@ export function Tabs({
   label,
   items,
   orientation = 'horizontal',
+  appearance = 'default',
   value,
   onValueChange,
   footer,
@@ -65,6 +71,7 @@ export function Tabs({
 }: TabsProps) {
   const baseId = useId()
   const vertical = orientation === 'vertical'
+  const segmented = appearance === 'segmented' && !vertical
   const [interno, setInterno] = useState(items[0]?.id)
   const activeId = value ?? interno
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -126,7 +133,10 @@ export function Tabs({
         aria-orientation={vertical ? 'vertical' : 'horizontal'}
         className={cn(
           // `relative`: o texto só para leitor de tela (sr-only) é absoluto e, sem isto, escapa da rolagem.
-          'relative flex gap-2 overflow-x-auto pb-1',
+          'relative flex overflow-x-auto',
+          segmented
+            ? 'mx-auto w-full max-w-full gap-1 rounded-lg border border-border bg-subtle p-1 sm:w-max'
+            : 'gap-2 pb-1',
           vertical &&
             'lg:sticky lg:top-8 lg:flex-col lg:overflow-visible lg:rounded-lg lg:border lg:border-border lg:bg-surface lg:p-2 lg:pb-2',
         )}
@@ -150,7 +160,12 @@ export function Tabs({
               className={cn(
                 'flex min-h-11 shrink-0 items-center gap-3 rounded-md px-4 text-sm font-medium transition-colors duration-150 ease-standard',
                 vertical && 'lg:w-full lg:justify-between lg:text-left',
-                selected ? 'bg-primary text-fg-inverse' : 'text-fg hover:bg-subtle',
+                segmented && 'flex-1 justify-center px-5 font-semibold sm:flex-none',
+                selected
+                  ? 'bg-primary text-fg-inverse'
+                  : segmented
+                    ? 'text-fg-muted hover:text-fg'
+                    : 'text-fg hover:bg-subtle',
               )}
             >
               {item.label}

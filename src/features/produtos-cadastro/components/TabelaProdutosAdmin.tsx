@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useState, useTransition } from 'react'
 
 import { DialogoDeConfirmacao } from '@/components/shared/DialogoDeConfirmacao'
@@ -62,7 +62,7 @@ export function TabelaProdutosAdmin({ linhas }: { linhas: LinhaProdutoAdmin[] })
                 <TableCell className="min-w-64 font-medium">
                   <span className="flex items-center gap-3">
                     <span className="relative size-12 shrink-0 overflow-hidden rounded-md border border-border bg-surface">
-                      <Image
+                      <Foto
                         src={linha.fotoUrl}
                         alt=""
                         fill

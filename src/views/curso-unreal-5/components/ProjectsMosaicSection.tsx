@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useState } from 'react'
 import { motion } from 'motion/react'
 
@@ -46,7 +46,7 @@ export function ProjectsMosaicSection() {
               onClick={() => setIndiceAberto(index)}
               className="mb-2 block w-full break-inside-avoid overflow-hidden rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--course-accent)]"
             >
-              <Image
+              <Foto
                 src={foto.src}
                 alt={foto.alt}
                 width={600}
@@ -60,7 +60,7 @@ export function ProjectsMosaicSection() {
 
         <div className="absolute top-4 left-4 hidden max-w-64 rounded-lg bg-[var(--course-bg-elevated)] p-5 text-[var(--course-fg)] shadow-lg md:block">
           <span className="curso-btn-brilho -mt-8 mb-3 inline-flex size-9 items-center justify-center rounded-xl">
-            <Icon name="box" className="size-4 text-white" strokeWidth={1.5} />
+            <Icon name="box" className="text-white size-4" strokeWidth={1.5} />
           </span>
           <p className="font-heading font-bold">{secaoProjetosAprender.overlay.title}</p>
           <p className="mt-1 text-sm text-[var(--course-fg-muted)]">

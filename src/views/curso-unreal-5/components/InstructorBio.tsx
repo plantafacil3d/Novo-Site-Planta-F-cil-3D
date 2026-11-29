@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 
 import { instrutor } from '../data'
 
@@ -8,7 +8,7 @@ export function InstructorBio() {
       <div className="mx-auto grid max-w-content gap-8 px-4 md:grid-cols-[280px_1fr]">
         <div className="overflow-hidden rounded-lg bg-[var(--course-accent-strong)] p-6 text-center">
           <div className="relative mx-auto size-24 overflow-hidden rounded-full bg-[var(--course-bg-elevated)]">
-            <Image
+            <Foto
               src={instrutor.photo}
               alt={instrutor.name}
               fill

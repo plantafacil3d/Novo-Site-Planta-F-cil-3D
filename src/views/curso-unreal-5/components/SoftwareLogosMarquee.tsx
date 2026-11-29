@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useEffect, useRef } from 'react'
 
 import { softwaresCompativeis } from '../data'
@@ -88,7 +88,7 @@ export function SoftwareLogosMarquee() {
         {conjuntosRepetidos.map((indiceDoConjunto) => (
           <div key={indiceDoConjunto} className="flex shrink-0 items-center gap-12 pr-12">
             {softwaresCompativeis.map((software) => (
-              <Image
+              <Foto
                 key={`${indiceDoConjunto}-${software.nome}`}
                 src={software.logo}
                 alt=""

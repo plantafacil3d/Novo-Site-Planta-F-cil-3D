@@ -1,12 +1,11 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useState, type KeyboardEvent } from 'react'
 
 import { cn } from '../ui/cn'
 import { Modal } from '../ui/Modal'
 import { AreaComZoom } from './AreaComZoom'
-import { enderecoDaFotoOriginal } from './fotoOriginal'
 import { SetasDoVisualizador } from './SetasDoVisualizador'
 import { ShareButton, type DadosDeCompartilhamento } from './ShareButton'
 
@@ -77,8 +76,8 @@ export function Lightbox({
             aoClicarNoFundo={fechar}
             entrada={direcao}
           >
-            <Image
-              src={enderecoDaFotoOriginal(current.src)}
+            <Foto
+              src={current.src}
               alt={current.alt}
               // Tamanho real vem do arquivo: `width`/`height` 0 só satisfazem o componente e o CSS
               // (`w-auto h-auto`) deixa o navegador usar a proporção da própria foto.
@@ -102,13 +101,7 @@ export function Lightbox({
               className="pointer-events-none absolute size-px overflow-hidden opacity-0"
             >
               <div className="relative aspect-4/3">
-                <Image
-                  src={enderecoDaFotoOriginal(proxima.src)}
-                  alt=""
-                  fill
-                  unoptimized
-                  loading="eager"
-                />
+                <Foto src={proxima.src} alt="" fill unoptimized loading="eager" />
               </div>
             </div>
           )}

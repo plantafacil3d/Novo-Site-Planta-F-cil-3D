@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 
 import { CTABanner } from '@/components/shared/CTABanner'
 import { CheckList } from '@/components/shared/CheckList'
@@ -64,7 +64,7 @@ export function SobreView() {
 
       <Section tone="inverse" title="Dias atuais">
         <div className="relative grid gap-10 md:grid-cols-2">
-          <Image
+          <Foto
             src="/images/sobre/logo-fundo-escuro.png"
             alt=""
             aria-hidden="true"

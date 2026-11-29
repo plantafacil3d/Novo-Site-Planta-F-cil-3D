@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 
 import { FeatureItem } from '@/components/shared/FeatureItem'
 import { SearchBar } from '@/components/shared/SearchBar'
@@ -14,7 +14,7 @@ const imagemHero = {
 export function HeroSection() {
   return (
     <section className="relative isolate overflow-hidden bg-inverse-strong text-fg-inverse">
-      <Image
+      <Foto
         src={imagemHero.src}
         alt={imagemHero.alt}
         fill

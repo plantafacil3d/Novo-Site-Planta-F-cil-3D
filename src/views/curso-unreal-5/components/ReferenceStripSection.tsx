@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useEffect, useRef } from 'react'
 
 import { imagensTira, secaoReferencia } from '../data'
@@ -78,7 +78,7 @@ export function ReferenceStripSection() {
       </div>
 
       <div
-        className="mt-10 w-full overflow-hidden cursor-grab active:cursor-grabbing pb-2 select-none"
+        className="mt-10 w-full cursor-grab overflow-hidden pb-2 select-none active:cursor-grabbing"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -92,12 +92,12 @@ export function ReferenceStripSection() {
                   key={`${indiceDoConjunto}-${src}`}
                   className="relative h-40 w-56 shrink-0 overflow-hidden rounded-md md:h-48 md:w-72"
                 >
-                  <Image
+                  <Foto
                     src={src}
                     alt="Projeto realizado pela DVIZ"
                     fill
                     sizes="288px"
-                    className="pointer-events-none select-none object-cover"
+                    className="pointer-events-none object-cover select-none"
                     draggable={false}
                   />
                 </div>

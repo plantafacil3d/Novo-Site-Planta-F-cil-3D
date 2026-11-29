@@ -5,7 +5,6 @@ import type { PostgrestError } from '@supabase/supabase-js'
 import type {
   ArquivoDeProjeto,
   ConsultaProjetosAdmin,
-  NovoProjetoAdmin,
   ProjetoAdmin,
   StatusProjeto,
 } from '@/features/admin'
@@ -370,22 +369,6 @@ export class SupabaseProjetoAdminRepository implements ProjetoAdminRepository {
     return data.map(paraProjeto)
   }
 
-  async criar(projetos: NovoProjetoAdmin[]): Promise<number> {
-    if (projetos.length === 0) return 0
-    const supabase = await criarClienteServidor()
-    const { error } = await supabase.from('projetos').insert(
-      projetos.map((projeto) => ({
-        slug: projeto.slug,
-        titulo: projeto.titulo,
-        categoria: projeto.categoria,
-        preco_centavos: projeto.precoCentavos,
-        status: projeto.status,
-      })),
-    )
-    if (error) throw traduzir(error)
-    return projetos.length
-  }
-
   async definirStatus(ids: string[], status: StatusProjeto): Promise<number> {
     const supabase = await criarClienteServidor()
     // O `select` devolve só as linhas que a policy deixou alterar, então a contagem é a real.
@@ -424,6 +407,16 @@ export class SupabaseProjetoAdminRepository implements ProjetoAdminRepository {
       .overrideTypes<ProjetoCriado, { merge: false }>()
     if (error) throw traduzir(error)
     return data
+  }
+
+  async trocarSlugDoRascunho(id: string, slug: string): Promise<void> {
+    const supabase = await criarClienteServidor()
+    const { error } = await supabase
+      .from('projetos')
+      .update({ slug })
+      .eq('id', id)
+      .eq('status', 'rascunho')
+    if (error) throw traduzir(error)
   }
 
   async atualizarCadastro(id: string, cadastro: CadastroGravavel): Promise<void> {

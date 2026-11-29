@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { motion } from 'motion/react'
 
 import { Icon } from '@/components/ui/Icon'
@@ -13,7 +13,7 @@ export function WhatYoullLearnSection() {
       <div className="mx-auto max-w-content px-4">
         <div className="flex justify-center">
           <span className="curso-btn-brilho inline-flex size-12 items-center justify-center rounded-[20%]">
-            <Icon name="monitor-play" className="size-6 text-white" strokeWidth={1.5} />
+            <Icon name="monitor-play" className="text-white size-6" strokeWidth={1.5} />
           </span>
         </div>
 
@@ -38,7 +38,7 @@ export function WhatYoullLearnSection() {
                   transition={{ duration: 0.8, ease: 'easeOut' }}
                 />
                 <div className="relative aspect-video overflow-hidden rounded-lg bg-[var(--course-bg-elevated)]">
-                  <Image
+                  <Foto
                     src={bloco.image}
                     alt={bloco.title}
                     fill
@@ -49,7 +49,7 @@ export function WhatYoullLearnSection() {
               </div>
               <div>
                 <span className="curso-btn-brilho mb-3 inline-flex size-10 items-center justify-center rounded-xl">
-                  <Icon name={bloco.icon} className="size-5 text-white" strokeWidth={1.5} />
+                  <Icon name={bloco.icon} className="text-white size-5" strokeWidth={1.5} />
                 </span>
                 <h3 className="font-heading text-xl font-bold">{bloco.title}</h3>
                 <p className="mt-3 text-sm text-[var(--course-fg-muted)]">{bloco.description}</p>

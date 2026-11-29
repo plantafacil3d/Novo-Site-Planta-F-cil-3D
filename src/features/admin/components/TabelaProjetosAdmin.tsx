@@ -214,6 +214,12 @@ export function TabelaProjetosAdmin({ linhas }: TabelaProjetosAdminProps) {
                         icon: 'pencil',
                         href: `/admin/projetos/${linha.id}/editar`,
                       },
+                      {
+                        key: 'duplicar',
+                        label: 'Duplicar',
+                        icon: 'copy',
+                        onSelect: () => executar(duplicarProjetos, [linha.id]),
+                      },
                       linha.status === 'rascunho'
                         ? {
                             key: 'publicar',

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { enderecoDaFotoOriginal } from '@/components/shared/fotoOriginal'
+
 import {
   buscarProjeto,
   hrefProjeto,
@@ -29,6 +31,9 @@ export async function generateMetadata({ params }: ProjetoPageProps): Promise<Me
   const title = `${projeto.titulo} | Projeto pronto`
   const description = resumirParaBusca(projeto)
   const url = hrefProjeto(projeto)
+  // Pelo endereço do site (`/fotos`), que guarda a cópia: quem lê o link (WhatsApp, Facebook) não baixa
+  // do Storage.
+  const imagem = { url: enderecoDaFotoOriginal(projeto.imagem.src), alt: projeto.imagem.alt }
 
   return {
     title,
@@ -41,13 +46,13 @@ export async function generateMetadata({ params }: ProjetoPageProps): Promise<Me
       siteName: 'Planta Fácil 3D',
       locale: 'pt_BR',
       type: 'website',
-      images: [{ url: projeto.imagem.src, alt: projeto.imagem.alt }],
+      images: [imagem],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [{ url: projeto.imagem.src, alt: projeto.imagem.alt }],
+      images: [imagem],
     },
   }
 }

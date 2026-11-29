@@ -5,7 +5,7 @@ export {
   iconeDoComplementar,
   rotuloDaEtapaDaObra,
 } from './catalogo'
-export { publicarProjeto } from './actions'
+export { duplicarProjeto, publicarProjeto } from './actions'
 export { buscarProjetoParaEditar, dadosDeProjetoNovo } from './queries'
 export {
   acessoDoPapel,

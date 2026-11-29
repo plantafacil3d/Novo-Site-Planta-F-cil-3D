@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import Link from 'next/link'
 
 type MediaCardProps = {
@@ -14,7 +14,7 @@ export function MediaCard({ href, title, image, price }: MediaCardProps) {
   return (
     <article className="group relative overflow-hidden rounded-lg border border-border bg-surface shadow-sm transition-shadow duration-250 ease-standard hover:shadow-md">
       <div className="relative aspect-4/3 overflow-hidden">
-        <Image
+        <Foto
           src={image.src}
           alt={image.alt}
           fill

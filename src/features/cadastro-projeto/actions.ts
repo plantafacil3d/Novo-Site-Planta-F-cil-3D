@@ -11,7 +11,7 @@ import { projetoAdminRepository } from '@/repositories/projetos-admin'
 import { authService } from '@/services/auth'
 import { fileStorage } from '@/services/storage'
 import { AppError } from '@/types/erro'
-import type { EnvioAutorizado } from '@/types/envio'
+import type { DestinoDeArquivo, EnvioAutorizado } from '@/types/envio'
 
 import { etapasDoCadastro } from './catalogo'
 import {
@@ -20,12 +20,12 @@ import {
   arquivosQueFaltam,
   caminhoDaImagem,
   caminhoDoArquivo,
+  destinoDaCopia,
   ehImagem,
   ehImagemComNumero,
   erroDoArquivoDoPapel,
   extensaoDe,
   formatoConfere,
-  gerarSlug,
   listarArquivosDoFormulario,
   listarEmTexto,
   montarCadastro,
@@ -34,8 +34,12 @@ import {
   nomeDaImagem,
   paraProjetoVinculado,
   numeroDoCaminho,
+  planejarCopia,
   proximosNumerosLivres,
+  slugCorrespondeAoTitulo,
+  slugDoTitulo,
   sufixoDaImagem,
+  tentativaDeSlug,
   tipoDeConteudoDaExtensao,
 } from './rules'
 import { lerPayload, schemaBuscaDeVariacoes, schemaCodigoDoProjeto, validarEtapas } from './schemas'
@@ -279,16 +283,29 @@ function conferirSomaDoLote(
  * pedir pra mudar o título. Cada tentativa confere o banco de verdade, então um slug liberado por
  * uma exclusão é reaproveitado pelo próximo cadastro daquele título.
  */
-async function criarComSlugLivre(cadastro: CadastroGravavel): Promise<ProjetoCriado> {
-  const base = gerarSlug(cadastro.titulo) || 'projeto'
+async function comSlugLivre<T>(titulo: string, gravar: (slug: string) => Promise<T>): Promise<T> {
+  const base = slugDoTitulo(titulo)
   for (let tentativa = 1; ; tentativa++) {
-    const slug = tentativa === 1 ? base : `${base.slice(0, 96)}-${tentativa}`
     try {
-      return await projetoAdminRepository.criarCadastro(cadastro, slug)
+      return await gravar(tentativaDeSlug(base, tentativa))
     } catch (erro) {
       if (!(erro instanceof AppError && erro.code === 'conflito')) throw erro
     }
   }
+}
+
+const criarComSlugLivre = (cadastro: CadastroGravavel): Promise<ProjetoCriado> =>
+  comSlugLivre(cadastro.titulo, (slug) => projetoAdminRepository.criarCadastro(cadastro, slug))
+
+/**
+ * Enquanto o projeto é rascunho, o slug acompanha o título (ninguém de fora tem o link ainda).
+ * Publicado, o link fica fixo: mudar quebraria quem já compartilhou.
+ */
+async function acompanharTituloNoSlug(id: string, titulo: string) {
+  const [projeto] = await projetoAdminRepository.buscarPorIds([id])
+  if (!projeto || projeto.status !== 'rascunho') return
+  if (slugCorrespondeAoTitulo(projeto.slug, slugDoTitulo(titulo))) return
+  await comSlugLivre(titulo, (slug) => projetoAdminRepository.trocarSlugDoRascunho(id, slug))
 }
 
 /**
@@ -371,6 +388,7 @@ export async function salvarProjeto(
     let id = idLido.data
     if (id) {
       await projetoAdminRepository.atualizarCadastro(id, cadastro)
+      await acompanharTituloNoSlug(id, cadastro.titulo)
     } else {
       id = (await criarComSlugLivre(cadastro)).id
     }
@@ -394,6 +412,80 @@ export async function salvarProjeto(
     revalidateTag(TAG_PRODUTOS, { expire: 0 })
     revalidatePath('/admin/produtos')
     return { ok: true, mensagem: 'Informações salvas.', projetoId: id }
+  })
+}
+
+// ── Duplicar ─────────────────────────────────────────────────────────────────────────────────────
+
+/** Quantos arquivos são copiados no Storage ao mesmo tempo. */
+const CONCORRENCIA_DE_COPIA = 6
+
+/**
+ * Cria uma cópia completa do projeto, em rascunho: dados, complementares, planta humanizada, todas
+ * as imagens e arquivos (copiados no Storage para a pasta do projeto novo), arquivos de exemplo,
+ * variações ligadas à mão e produtos. O título vira "Cópia de …" e o slug sai dele (e segue o título
+ * enquanto for rascunho). Se algo falhar no meio, a cópia incompleta é apagada.
+ */
+export async function duplicarProjeto(
+  projetoId: unknown,
+): Promise<ResultadoCadastro<{ projetoId: string }>> {
+  return rodarComoAdmin<{ projetoId: string }>(async () => {
+    const id = lerId(projetoId)
+    const [original, produtos] = await Promise.all([
+      projetoAdminRepository.buscarCadastroCompleto(id),
+      produtoAdminRepository.listarDoProjeto(id),
+    ])
+    if (!original) return falha('Projeto não encontrado.')
+
+    const plano = planejarCopia(original, () => crypto.randomUUID())
+    const novoId = (await criarComSlugLivre(plano.cadastro)).id
+    const copiados: DestinoDeArquivo[] = []
+
+    try {
+      await projetoAdminRepository.sincronizarPavimentos(novoId, plano.pavimentos)
+      await projetoAdminRepository.sincronizarComplementares(novoId, plano.complementares)
+
+      await executarComLimite(plano.arquivos, CONCORRENCIA_DE_COPIA, async (arquivo) => {
+        const destino = destinoDaCopia(novoId, arquivo, plano.cadastro)
+        await fileStorage.copiar(
+          { acesso: destino.acesso, caminho: arquivo.origem.caminho },
+          destino.caminho,
+        )
+        copiados.push(destino)
+        await projetoAdminRepository.registrarArquivo({
+          id: arquivo.id,
+          projetoId: novoId,
+          papel: arquivo.origem.papel,
+          complementarId: arquivo.complementarId,
+          pavimentoId: arquivo.pavimentoId,
+          caminho: destino.caminho,
+          nomeOriginal: arquivo.origem.nomeOriginal,
+          tamanhoBytes: arquivo.origem.tamanhoBytes,
+          tipoMime: arquivo.origem.tipoMime,
+          ordem: arquivo.origem.ordem,
+        })
+      })
+
+      await projetoAdminRepository.sincronizarArquivosExemplo(novoId, original.arquivosExemplo)
+      await projetoAdminRepository.sincronizarVariacoes(
+        novoId,
+        original.variacoesManuais.map((outro) => outro.id),
+      )
+      await produtoAdminRepository.sincronizarProdutosDoProjeto(
+        novoId,
+        produtos.map((produto) => produto.id),
+      )
+    } catch (erro) {
+      // Cópia pela metade confunde mais do que ajuda: sai do banco (o resto vai por cascade) e do Storage.
+      await projetoAdminRepository.remover([novoId]).catch(() => undefined)
+      await fileStorage.remover(copiados).catch(() => undefined)
+      throw erro
+    }
+
+    revalidatePath('/admin/projetos')
+    revalidateTag(TAG_PRODUTOS, { expire: 0 })
+    revalidatePath('/admin/produtos')
+    return { ok: true, mensagem: 'Projeto duplicado como rascunho.', projetoId: novoId }
   })
 }
 

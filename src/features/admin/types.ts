@@ -29,12 +29,6 @@ export type LinhaProjetoAdmin = ProjetoAdmin & {
   urlPublica: string | null
 }
 
-/** Dados para criar um projeto novo; o código é gerado pelo banco. */
-export type NovoProjetoAdmin = Pick<
-  ProjetoAdmin,
-  'slug' | 'titulo' | 'categoria' | 'precoCentavos' | 'status'
->
-
 export type ConsultaProjetosAdmin = {
   /** Nome ou código; todas as palavras precisam aparecer. */
   busca?: string

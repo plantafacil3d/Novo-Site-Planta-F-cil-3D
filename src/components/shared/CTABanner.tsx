@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useId } from 'react'
 
 import { Button } from '../ui/Button'
@@ -76,7 +76,7 @@ export function CTABanner(props: CTABannerProps) {
       <section aria-labelledby={headingId} className="py-12 md:py-16">
         <div className="mx-auto max-w-content px-4">
           <div className="relative isolate overflow-hidden rounded-lg bg-inverse text-fg-inverse">
-            <Image
+            <Foto
               src={props.image.src}
               alt={props.image.alt}
               fill
@@ -124,7 +124,7 @@ export function CTABanner(props: CTABannerProps) {
   return (
     <section aria-labelledby={headingId} className="grid bg-inverse text-fg-inverse md:grid-cols-2">
       <div className="relative min-h-56 md:min-h-72">
-        <Image
+        <Foto
           src={props.image.src}
           alt={props.image.alt}
           fill

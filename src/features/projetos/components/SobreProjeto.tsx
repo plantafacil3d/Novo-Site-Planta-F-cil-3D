@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 
 import { Section } from '@/components/layout/Section'
 import { FeatureItem } from '@/components/shared/FeatureItem'
@@ -49,7 +49,7 @@ export function SobreProjeto({ sobre, imagem }: { sobre: ConteudoSobre; imagem: 
 
         {/* Proporção fixa e `self-start`: a foto não estica junto com o texto ao lado. */}
         <div className="group relative aspect-4/3 overflow-hidden rounded-lg lg:self-start">
-          <Image
+          <Foto
             src={imagem.src}
             alt={imagem.alt}
             fill

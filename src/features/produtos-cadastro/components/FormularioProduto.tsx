@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useId, type ReactNode } from 'react'
 
 import { Alert } from '@/components/ui/Alert'
@@ -134,7 +134,7 @@ export function FormularioProduto({
           <div className="flex flex-col gap-2">
             {form.foto ? (
               <div className="relative aspect-square overflow-hidden rounded-lg border border-border bg-surface">
-                <Image
+                <Foto
                   src={form.foto.url}
                   alt="Foto do produto"
                   fill

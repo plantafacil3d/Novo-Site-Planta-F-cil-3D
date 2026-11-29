@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 
 import { Button } from '@/components/ui/Button'
 
@@ -22,7 +22,7 @@ export function MembersAreaSection() {
           </div>
         </div>
         <div className="relative aspect-[3/2]">
-          <Image
+          <Foto
             src={areaDeMembros.mockupImage}
             alt="Área de membros do curso em notebook e celular"
             fill

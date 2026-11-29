@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useState } from 'react'
 
 import { SecaoDestacada } from '@/components/layout/SecaoDestacada'
@@ -46,7 +46,7 @@ export function PreviasDoProjeto({
               // 33/20 = proporção do cartão da referência (683 × 415).
               className="relative block aspect-[33/20] w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-surface"
             >
-              <Image
+              <Foto
                 src={item.imagem.src}
                 alt=""
                 fill

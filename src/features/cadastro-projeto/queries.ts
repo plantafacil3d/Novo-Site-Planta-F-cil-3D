@@ -13,18 +13,19 @@ import type { ArquivoCompletoDoBanco, DadosProjeto } from './types'
 
 /**
  * Dados do projeto para a tela de edição, ou `null` se não existir (id errado ou sem permissão).
- * `slug` vem à parte de `dados` (não faz parte de `DadosProjeto`) porque é só para exibição: o
- * endereço real nunca é reenviado ao salvar, então não tem por que entrar no payload do formulário.
+ * `slugFixo` vem à parte de `dados` (não faz parte de `DadosProjeto`) porque é só para exibição: o
+ * endereço real nunca é reenviado ao salvar. É `null` em rascunho, cujo slug acompanha o título.
  */
 export async function buscarProjetoParaEditar(
   id: string,
-): Promise<{ dados: DadosProjeto; slug: string } | null> {
+): Promise<{ dados: DadosProjeto; slugFixo: string | null } | null> {
   const usuario = await authService.usuarioAtual()
   if (!usuario?.ehAdmin) return null
 
-  const [cadastro, produtosLigados] = await Promise.all([
+  const [cadastro, produtosLigados, [resumo]] = await Promise.all([
     projetoAdminRepository.buscarCadastroCompleto(id),
     produtoAdminRepository.listarDoProjeto(id),
+    projetoAdminRepository.buscarPorIds([id]),
   ])
   if (!cadastro) return null
 
@@ -44,7 +45,10 @@ export async function buscarProjetoParaEditar(
     cadastro,
     (arquivo: ArquivoCompletoDoBanco) => urls.get(arquivo.id) ?? '',
   )
-  return { dados: { ...dados, produtosLigados }, slug: cadastro.slug }
+  return {
+    dados: { ...dados, produtosLigados },
+    slugFixo: resumo?.status === 'publicado' ? cadastro.slug : null,
+  }
 }
 
 /**

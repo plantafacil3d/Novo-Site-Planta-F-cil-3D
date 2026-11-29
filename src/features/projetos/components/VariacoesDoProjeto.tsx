@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 
 import { Section } from '@/components/layout/Section'
 import { Carousel } from '@/components/shared/Carousel'
@@ -39,7 +39,7 @@ function CardVariacao({ projeto, atual }: { projeto: Projeto; atual: boolean }) 
       )}
     >
       <div className="relative aspect-4/3 overflow-hidden">
-        <Image
+        <Foto
           src={projeto.imagem.src}
           alt={projeto.imagem.alt}
           fill

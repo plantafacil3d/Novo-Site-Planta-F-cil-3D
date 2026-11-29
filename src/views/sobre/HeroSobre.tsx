@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Icon } from '@/components/ui/Icon'
@@ -31,7 +31,7 @@ export function HeroSobre() {
 
         <div className="group relative mx-auto w-full max-w-sm">
           <div className="relative aspect-[4/5] overflow-hidden rounded-lg shadow-lg transition-shadow duration-250 ease-standard group-hover:shadow-xl">
-            <Image
+            <Foto
               src={foto.src}
               alt={foto.alt}
               fill

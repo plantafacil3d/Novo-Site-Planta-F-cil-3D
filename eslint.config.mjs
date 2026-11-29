@@ -15,8 +15,15 @@ const infra = [
   },
 ]
 
+// Toda imagem passa pelo `Foto` (components/shared/Foto.tsx): ele faz o otimizador ler as fotos do
+// Storage pelo endereço do site, e cada foto sai do Supabase uma vez só, não uma por tamanho.
+const nextImage = {
+  name: 'next/image',
+  message: 'Use o Foto de @/components/shared/Foto (economiza o tráfego do Supabase).',
+}
+
 const restrict = (...patterns) => ({
-  'no-restricted-imports': ['error', { patterns: patterns.flat() }],
+  'no-restricted-imports': ['error', { paths: [nextImage], patterns: patterns.flat() }],
 })
 
 export default defineConfig([

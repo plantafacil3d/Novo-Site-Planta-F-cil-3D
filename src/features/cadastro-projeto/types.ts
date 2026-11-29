@@ -362,8 +362,8 @@ export type PavimentoDoBanco = {
 /** O projeto como está gravado, para carregar a tela de edição: dados, complementares e arquivos. */
 export type CadastroCompletoDoBanco = CadastroGravavel & {
   id: string
-  /** Endereço público do projeto (parte final do link). Fixo desde a criação — editar o título não
-   *  muda o que já está gravado (skill `arquitetura`: URLs estáveis, ver `references/stack.md`). */
+  /** Endereço público do projeto (parte final do link). Em rascunho acompanha o título; publicado,
+   *  fica fixo (skill `arquitetura`: URLs estáveis, ver `references/stack.md`). */
   slug: string
   complementares: ComplementarGravavel[]
   /** Cartões de pavimento da aba "Planta humanizada". Nome diferente de `pavimentos` (herdado de
@@ -374,6 +374,24 @@ export type CadastroCompletoDoBanco = CadastroGravavel & {
   arquivosExemplo: string[]
   /** Projetos ligados à mão (aba "Variações"), dos dois lados do par. */
   variacoesManuais: ProjetoVinculado[]
+}
+
+/** Um arquivo do projeto original e como ele fica na cópia (id novo, ligado aos itens novos). */
+export type ArquivoACopiar = {
+  origem: ArquivoCompletoDoBanco
+  id: string
+  complementarId: string | null
+  pavimentoId: string | null
+  /** Número no nome da imagem (galeria, plantas...); `null` nos papéis sem número. */
+  numero: number | null
+}
+
+/** Tudo que a duplicação grava: o cadastro e os itens com ids novos, e os arquivos a copiar. */
+export type PlanoDeCopia = {
+  cadastro: CadastroGravavel
+  complementares: ComplementarGravavel[]
+  pavimentos: PavimentoGravavel[]
+  arquivos: ArquivoACopiar[]
 }
 
 /** Os dados do cadastro que entram no nome e no texto alternativo das imagens. */

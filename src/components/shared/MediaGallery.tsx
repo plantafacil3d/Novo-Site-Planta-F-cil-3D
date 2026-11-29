@@ -1,12 +1,11 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useState } from 'react'
 
 import { Button } from '../ui/Button'
 import { cn } from '../ui/cn'
 import { IconButton } from '../ui/IconButton'
-import { enderecoDaFotoOriginal } from './fotoOriginal'
 import { Lightbox } from './Lightbox'
 import type { DadosDeCompartilhamento } from './ShareButton'
 import { VisualizadorDeVideo } from './VisualizadorDeVideo'
@@ -70,8 +69,8 @@ export function MediaGallery({ images, video, label, compartilhar }: MediaGaller
   return (
     <div role="group" aria-label={label}>
       <div className="relative aspect-4/3 overflow-hidden rounded-lg bg-subtle">
-        <Image
-          src={enderecoDaFotoOriginal(current.src)}
+        <Foto
+          src={current.src}
           alt={current.alt}
           fill
           // A primeira foto é a maior da página (LCP): sem carregamento adiado e com pré-carga no <head>.
@@ -127,13 +126,7 @@ export function MediaGallery({ images, video, label, compartilhar }: MediaGaller
       {interagiu && proxima && (
         <div aria-hidden className="pointer-events-none absolute size-px overflow-hidden opacity-0">
           <div className="relative aspect-4/3">
-            <Image
-              src={enderecoDaFotoOriginal(proxima.src)}
-              alt=""
-              fill
-              unoptimized
-              loading="eager"
-            />
+            <Foto src={proxima.src} alt="" fill unoptimized loading="eager" />
           </div>
         </div>
       )}
@@ -153,7 +146,7 @@ export function MediaGallery({ images, video, label, compartilhar }: MediaGaller
                   : 'border-transparent hover:border-border-strong',
               )}
             >
-              <Image
+              <Foto
                 src={image.src}
                 alt=""
                 fill
@@ -172,7 +165,7 @@ export function MediaGallery({ images, video, label, compartilhar }: MediaGaller
               onClick={() => abrirTelaCheia(MAX_THUMBNAILS)}
               className="group relative block aspect-4/3 w-full overflow-hidden rounded-md text-sm font-semibold text-fg-inverse"
             >
-              <Image
+              <Foto
                 src={firstHidden.src}
                 alt=""
                 fill

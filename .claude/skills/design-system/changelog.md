@@ -4,6 +4,11 @@ Registre toda decisão que muda token, regra de UX ou catálogo. Mais recente pr
 
 Formato: `AAAA-MM-DD · o quê · por quê`
 
+## 2026-11-26 (fotos: `Foto` no lugar do `next/image`)
+
+- Componente novo `Foto` (`components/shared/`) usado por todas as imagens; ESLint proíbe `next/image` direto. Por quê: os registros do Supabase mostraram a mesma foto baixada até 46 vezes por dia (uma por tamanho gerado, e de novo após cada deploy). Agora a original vem de `/fotos/...` e sai do Supabase uma vez só. Visual, tamanhos e qualidade iguais.
+- **Sem token novo.**
+
 ## 2026-11-25 (produtos: categorias e ambientes editáveis)
 
 - Categorias e ambientes dos produtos deixam de ser lista fixa: o administrador cria e apaga pelo `EditorDeOpcoes`, dentro do formulário de produto (sem janela flutuante). Ambientes viram "(opcional)". Por quê: pedido do usuário, que quer liberdade para montar as próprias listas.
@@ -379,3 +384,7 @@ Formato: `AAAA-MM-DD · o quê · por quê`
 
 - `GaleriaPlantaHumanizada`: no celular a planta já aparece girada 90° e "em pé", ocupando a largura toda, para não obrigar a abrir a tela cheia (a planta ficava pequena na caixa 4:3). A caixa usa a proporção real da imagem; a partir de `lg` volta à caixa 4:3 sem giro. Botão de tela cheia e setas continuam.
 - `MediaGallery`: o botão "Ver em tela cheia" (preto, com texto) virou só o ícone (`IconButton`), igual ao da planta humanizada. Por quê: pedido do usuário, o texto poluía a foto; agora as duas galerias usam o mesmo botão discreto.
+
+## 2026-11-26 (página de afiliados)
+
+- `Section` ganhou `width` (`narrow`), `align` (`center`) e `id`; `Tabs` ganhou `appearance="segmented"`; `Icon` ganhou `circle-x`. Por quê: o layout de afiliados enviado pelo usuário usa cabeçalho centralizado sobre uma coluna de ~820px e um seletor de idiomas em pílula. Estender os componentes existentes evitou criar seção e abas novas. Nenhum token novo: as cores do HTML já existiam como tokens.

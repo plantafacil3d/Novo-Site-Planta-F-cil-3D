@@ -25,6 +25,7 @@ export const navegacaoPrincipal: LinkNavegacao[] = [
   { label: 'Projetos', href: '/projetos' },
   { label: 'Loja', href: '/loja' },
   { label: 'Curso Unreal 5', href: '/curso-unreal-engine' },
+  { label: 'Afiliados', href: '/afiliados' },
   { label: 'Sobre nós', href: '/sobre' },
 ]
 

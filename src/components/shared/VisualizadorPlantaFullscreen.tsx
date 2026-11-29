@@ -1,12 +1,11 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useState } from 'react'
 
 import { cn } from '../ui/cn'
 import { Modal } from '../ui/Modal'
 import { AreaComZoom } from './AreaComZoom'
-import { enderecoDaFotoOriginal } from './fotoOriginal'
 import { SetasDoVisualizador } from './SetasDoVisualizador'
 import { ShareButton, type DadosDeCompartilhamento } from './ShareButton'
 
@@ -72,8 +71,8 @@ export function VisualizadorPlantaFullscreen({
             aoClicarNoFundo={fechar}
             entrada={direcao}
           >
-            <Image
-              src={enderecoDaFotoOriginal(current.src)}
+            <Foto
+              src={current.src}
               alt={current.alt}
               // Tamanho real vem do arquivo (ver `Lightbox`): é o que permite arredondar o canto
               // da própria planta, e não da caixa em volta.

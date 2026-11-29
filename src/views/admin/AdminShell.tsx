@@ -14,6 +14,7 @@ const itensDoMenu: SidebarItem[] = [
   { label: 'Biblioteca', icon: 'layers', href: '/admin/biblioteca' },
   { label: 'Produtos', icon: 'sofa', href: '/admin/produtos' },
   { label: 'Vendas', icon: 'cart' },
+  { label: 'Afiliados', icon: 'users', href: '/admin/afiliados' },
   { label: 'Analytics', icon: 'chart' },
 ]
 

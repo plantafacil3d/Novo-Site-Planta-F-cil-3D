@@ -3,14 +3,14 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
-import { acessoDoPapel, publicarProjeto } from '@/features/cadastro-projeto'
+import { acessoDoPapel, duplicarProjeto, publicarProjeto } from '@/features/cadastro-projeto'
 import { invalidarCatalogo } from '@/features/projetos'
 import { projetoAdminRepository } from '@/repositories/projetos-admin'
 import { authService } from '@/services/auth'
 import { fileStorage } from '@/services/storage'
 import { AppError } from '@/types/erro'
 
-import { contarProjetos, montarCopia } from './rules'
+import { contarProjetos } from './rules'
 import { schemaIds } from './schemas'
 import type { ResultadoAcao, StatusProjeto } from './types'
 
@@ -44,16 +44,28 @@ async function rodarComoAdmin(
   }
 }
 
-/** Cria uma cópia em rascunho de cada projeto selecionado. */
+/**
+ * Cria uma cópia COMPLETA, em rascunho, de cada projeto selecionado (dados, complementares, planta,
+ * imagens, arquivos, exemplos, variações e produtos). Um projeto por vez: cada cópia mexe em muitos
+ * arquivos, e em sequência uma falha não deixa as outras pela metade.
+ */
 export async function duplicarProjetos(ids: string[]): Promise<ResultadoAcao> {
   return rodarComoAdmin(ids, async (validos) => {
-    const originais = await projetoAdminRepository.buscarPorIds(validos)
-    if (originais.length === 0) throw new AppError('dados_invalidos', 'Projetos não encontrados.')
+    let criados = 0
+    const falhas: string[] = []
+    for (const id of validos) {
+      const resultado = await duplicarProjeto(id)
+      if (resultado.ok) criados++
+      else falhas.push(resultado.mensagem)
+    }
+    if (criados === 0) {
+      throw new AppError('dados_invalidos', falhas[0] ?? 'Projetos não encontrados.')
+    }
 
-    const criados = await projetoAdminRepository.criar(
-      originais.map((original) => montarCopia(original, crypto.randomUUID().slice(0, 6))),
-    )
-    return `${contarProjetos(criados)} duplicado${criados === 1 ? '' : 's'} como rascunho.`
+    const feito = `${contarProjetos(criados)} duplicado${criados === 1 ? '' : 's'} como rascunho.`
+    return falhas.length > 0
+      ? `${feito} ${contarProjetos(falhas.length)} não ${falhas.length === 1 ? 'pôde' : 'puderam'} ser duplicado${falhas.length === 1 ? '' : 's'}.`
+      : feito
   })
 }
 

@@ -18,6 +18,30 @@ const sectionStyles = cva('py-12 md:py-16', {
   defaultVariants: { tone: 'page' },
 })
 
+/** Largura do miolo da seção. */
+const containerStyles = cva('mx-auto px-4', {
+  variants: {
+    width: {
+      default: 'max-w-content',
+      /** Coluna de leitura (~820px), para listas e textos longos (ex.: página de afiliados). */
+      narrow: 'max-w-3xl',
+    },
+  },
+  defaultVariants: { width: 'default' },
+})
+
+/** Alinhamento do cabeçalho (eyebrow, título, subtítulo e "Ver todos"). */
+const headerStyles = cva('flex gap-x-6 gap-y-2', {
+  variants: {
+    align: {
+      start: 'flex-wrap items-end justify-between',
+      /** Cabeçalho centralizado, acima de uma coluna de leitura (ex.: página de afiliados). */
+      center: 'flex-col items-center text-center',
+    },
+  },
+  defaultVariants: { align: 'start' },
+})
+
 /** Distância entre o cabeçalho (título/subtítulo) e o conteúdo. */
 const contentStyles = cva('', {
   variants: {
@@ -31,7 +55,11 @@ const contentStyles = cva('', {
 })
 
 type SectionProps = VariantProps<typeof sectionStyles> &
+  VariantProps<typeof containerStyles> &
+  VariantProps<typeof headerStyles> &
   VariantProps<typeof contentStyles> & {
+    /** Âncora da seção, para links como `#links` (ex.: botão do topo da página). */
+    id?: string
     /** Rótulo curto em caixa alta acima do título (ex.: "Mesmo projeto, outros terrenos"). */
     eyebrow?: string
     title: string
@@ -43,7 +71,10 @@ type SectionProps = VariantProps<typeof sectionStyles> &
 
 /** Seção da página: título (h2), subtítulo, link "Ver todos" e conteúdo. */
 export function Section({
+  id,
   tone,
+  width,
+  align,
   contentSpacing,
   eyebrow,
   title,
@@ -54,9 +85,13 @@ export function Section({
   const headingId = useId()
 
   return (
-    <section aria-labelledby={headingId} className={sectionStyles({ tone })}>
-      <div className="mx-auto max-w-content px-4">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={cn(sectionStyles({ tone }), id && 'scroll-mt-4')}
+    >
+      <div className={containerStyles({ width })}>
+        <div className={headerStyles({ align })}>
           <div>
             {eyebrow && (
               <Eyebrow tone={tone === 'inverse' ? 'onDark' : 'onLight'} className="mb-1.5">

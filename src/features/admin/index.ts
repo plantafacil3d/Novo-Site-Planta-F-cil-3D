@@ -14,7 +14,6 @@ export type {
   ArquivoDeProjeto,
   ConsultaProjetosAdmin,
   LinhaProjetoAdmin,
-  NovoProjetoAdmin,
   ParametrosAdminProjetos,
   ProjetoAdmin,
   ResultadoAcao,

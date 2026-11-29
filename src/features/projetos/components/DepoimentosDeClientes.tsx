@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useState } from 'react'
 
 import { SecaoDestacada } from '@/components/layout/SecaoDestacada'
@@ -60,7 +60,7 @@ export function DepoimentosDeClientes({
               onClick={() => setAberto(indice)}
               className="relative block aspect-[9/16] w-full cursor-zoom-in overflow-hidden rounded-highlight border border-border bg-surface shadow-soft"
             >
-              <Image
+              <Foto
                 src={print.imagem.src}
                 alt=""
                 fill

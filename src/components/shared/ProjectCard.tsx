@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import type { ReactNode } from 'react'
 
 import { Badge } from '../ui/Badge'
@@ -80,7 +80,7 @@ export function ProjectCard({
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-sm transition-shadow duration-250 ease-standard hover:shadow-md">
       <div className="relative aspect-4/3 overflow-hidden">
-        <Image
+        <Foto
           src={image.src}
           alt={image.alt}
           fill

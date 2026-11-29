@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useId, useState } from 'react'
 
 import { IconButton } from '../ui/IconButton'
@@ -23,7 +23,7 @@ export function VideoBanner({ title, description, image, videoSrc }: VideoBanner
     <section aria-labelledby={headingId} className="py-12 md:py-16">
       <div className="mx-auto max-w-content px-4">
         <div className="group relative isolate flex min-h-72 flex-col overflow-hidden rounded-lg bg-inverse text-fg-inverse md:min-h-80">
-          <Image
+          <Foto
             src={image.src}
             alt={image.alt}
             fill

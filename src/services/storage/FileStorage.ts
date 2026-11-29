@@ -29,5 +29,7 @@ export interface FileStorage {
    * e "biblioteca".
    */
   lerPublico(destino: DestinoDeArquivo): Promise<ArquivoPublico | null>
+  /** Copia um arquivo já gravado para outro caminho do mesmo armazenamento (mesmo `acesso`). */
+  copiar(origem: DestinoDeArquivo, caminhoNovo: string): Promise<void>
   remover(destinos: DestinoDeArquivo[]): Promise<void>
 }

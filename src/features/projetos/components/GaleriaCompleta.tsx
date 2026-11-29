@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 import { useState } from 'react'
 
 import { Section } from '@/components/layout/Section'
@@ -39,7 +39,7 @@ export function GaleriaCompleta({
               onClick={() => setAberta(indice)}
               className="group relative block aspect-4/3 w-full overflow-hidden rounded-lg"
             >
-              <Image
+              <Foto
                 src={item.imagem.src}
                 alt=""
                 fill

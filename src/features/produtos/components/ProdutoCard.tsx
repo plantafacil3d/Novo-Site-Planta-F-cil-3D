@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Foto } from '@/components/shared/Foto'
 
 import { Button } from '@/components/ui/Button'
 
@@ -23,7 +23,7 @@ export function ProdutoCard({ produto, rotulo, hrefOferta, imageSizes }: Produto
     <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-surface shadow-sm">
       {/* Foto inteira, sem cortar (`contain`), sobre fundo branco como nas lojas. */}
       <div className="relative aspect-square overflow-hidden bg-surface">
-        <Image
+        <Foto
           src={produto.foto.src}
           alt={produto.foto.alt}
           fill
