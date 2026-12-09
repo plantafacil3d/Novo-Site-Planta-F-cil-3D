@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, Menlo, monospace">
+<rect width="620" height="300" fill="#0d1c2b"/>
+<path d="M30 250H590" stroke="#9cc9ee" stroke-width="2"/>
+<g stroke="#e8f3ff" fill="none" stroke-width="2">
+<rect x="90" y="120" width="260" height="130"/>
+<rect x="350" y="60" width="200" height="190"/>
+<path d="M70 120H370M330 60H570"/>
+<rect x="380" y="90" width="140" height="60"/><path d="M450 90V150"/>
+<rect x="380" y="175" width="60" height="75"/>
+<rect x="120" y="150" width="120" height="70"/><path d="M180 150V220"/>
+<rect x="265" y="160" width="55" height="90"/>
+</g>
+<g stroke="#4f86b8" stroke-width="1"><path d="M460 175v75M470 175v75M480 175v75M490 175v75M500 175v75M510 175v75M520 175v75M530 175v75"/></g>
+<g stroke="#22c55e" fill="#22c55e" font-size="10"><path d="M600 60V250M594 60H606M594 250H606"/><text x="586" y="160" stroke="none" text-anchor="middle" transform="rotate(-90 586 160)">6,30</text></g>
+<g fill="#cfe6ff" font-size="9.5"><text x="455" y="196">BRISE MADEIRA</text><text x="100" y="112">LAJE IMPERMEAB.</text></g>
+<text x="30" y="28" fill="#fff" font-size="14" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700">FACHADA FRONTAL</text>
+<text x="30" y="44" fill="#7fa8cc" font-size="10.5">ESC. 1:75</text>
+</svg>

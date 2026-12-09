@@ -10,6 +10,8 @@ type ModalProps = {
   onClose: () => void
   /** Nome acessível do diálogo (ex.: "Fotos do projeto"). */
   label: string
+  /** Nome do botão de fechar, para páginas em outro idioma (ex.: o portfólio em inglês). */
+  labelFechar?: string
   /**
    * Cor da moldura: `inverse` (padrão) é o escuro de foto e vídeo em tela cheia; `surface` é o
    * claro, para diálogos de texto.
@@ -32,6 +34,7 @@ export function Modal({
   open,
   onClose,
   label,
+  labelFechar = 'Fechar',
   tone = 'inverse',
   immersive = false,
   children,
@@ -92,7 +95,7 @@ export function Modal({
           {children}
           <IconButton
             icon="close"
-            label="Fechar"
+            label={labelFechar}
             tone={tone}
             onClick={onClose}
             className="absolute top-2 right-2 z-10"

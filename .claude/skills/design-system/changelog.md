@@ -4,6 +4,25 @@ Registre toda decisão que muda token, regra de UX ou catálogo. Mais recente pr
 
 Formato: `AAAA-MM-DD · o quê · por quê`
 
+## 2026-12-09 (portfólio em inglês)
+
+- `/portfolio` passou a ser só em inglês, escrito à mão, e marcado para o tradutor do site não traduzir (`translate="no"` + `notranslate`). Por quê: pedido do usuário; o objetivo é o público internacional, e ele preferiu não mexer no tradutor (que continua igual no resto do site).
+- `Button` (`avisoNovaAba`), `Modal` (`labelFechar`), `VisualizadorDeVideo` (`labelFechar`) e `Lightbox` (`textos`) ganharam props opcionais para os textos embutidos; o padrão continua em português, então nenhuma outra página muda.
+
+## 2026-12-07 (portfólio: seção "Na prática")
+
+- Nova seção `SoftwaresNaPratica` em `/portfolio`, logo depois de "Softwares que eu domino": um vídeo por software (Unreal Engine 5, SketchUp, Archicad), na cor da marca. Por quê: pedido do usuário, para mostrar o resultado de cada ferramenta a quem não a conhece.
+- `CaixaDeVideo` saiu de dentro de `EmMovimento` para arquivo próprio e é reaproveitada pelas duas seções, em vez de duplicar.
+
+## 2026-12-04 (portfólio do Herkullys: `/portfolio`)
+
+- Página nova `/portfolio` (aba "Portfólio" no menu e no rodapé), reconstruída da página em HTML aprovada pelo usuário (pasta "PORTFOLIO PARA O SITE"). Layout, seções e textos iguais ao HTML; cabeçalho e rodapé são os do site.
+- **Fontes do site** (Poppins nos títulos, Inter no texto), no lugar da Plus Jakarta Sans e da JetBrains Mono do HTML. Por quê: pedido do usuário.
+- **Exceção de paleta, pedida pelo usuário** ("as cores podem variar um pouco, até porque são portfólios"): mesma solução da landing do curso Unreal (2026-09-27). Tokens escopados à classe `.tema-portfolio` em `views/portfolio/theme.css` (`--pf-*`); `src/styles/tokens.css` não mudou. Inclui o azul de prancha do detalhamento técnico e as cores das marcas dos softwares.
+- **Acessibilidade:** o verde dos rótulos no HTML (`#16a34a`) dava 3,1:1 sobre o fundo; virou `--pf-green-text` (5,0:1). O cinza de texto secundário passou a ser o `--gray-500` do site (4,8:1). **Exceção aceita pelo usuário (2026-12-04):** nesta página o verde vivo (`--pf-green`) também pode ser texto sobre fundo claro, em destaques curtos e grandes, como os números da faixa logo abaixo do topo (269K, 7,4M, 38, 5+), inteiros em verde como no HTML (2,3:1, abaixo do AA). Por quê: o usuário conferiu no navegador, achou bem legível e quer o visual do portfólio como está. Vale só para `/portfolio`; no resto do site a regra continua (verde vivo sobre claro só como preenchimento). Texto corrido e rótulos pequenos seguem em `--pf-green-text`.
+- As três pranchas do detalhamento viraram arquivos SVG em `public/images/portfolio/pranchas/` (antes, desenho inline no HTML). O aviso "Pranchas acima são ilustrativas para esta prévia" saiu: era lembrete interno da prévia.
+- Ícones novos no registro: `download`, `eye`, `mail` (Lucide) e `linkedin` (SVG próprio em `ui/icons/brand.tsx`).
+
 ## 2026-11-26 (fotos: `Foto` no lugar do `next/image`)
 
 - Componente novo `Foto` (`components/shared/`) usado por todas as imagens; ESLint proíbe `next/image` direto. Por quê: os registros do Supabase mostraram a mesma foto baixada até 46 vezes por dia (uma por tamanho gerado, e de novo após cada deploy). Agora a original vem de `/fotos/...` e sai do Supabase uma vez só. Visual, tamanhos e qualidade iguais.
@@ -388,3 +407,7 @@ Formato: `AAAA-MM-DD · o quê · por quê`
 ## 2026-11-26 (página de afiliados)
 
 - `Section` ganhou `width` (`narrow`), `align` (`center`) e `id`; `Tabs` ganhou `appearance="segmented"`; `Icon` ganhou `circle-x`. Por quê: o layout de afiliados enviado pelo usuário usa cabeçalho centralizado sobre uma coluna de ~820px e um seletor de idiomas em pílula. Estender os componentes existentes evitou criar seção e abas novas. Nenhum token novo: as cores do HTML já existiam como tokens.
+
+## 2026-12-08 (player de vídeo sem título do YouTube)
+
+- `VisualizadorDeVideo`: o título e a logo do YouTube ficavam por cima do vídeo nos primeiros segundos (e enquanto o mouse estava em cima), e o YouTube não deixa desligar. Agora o player é mais alto que a moldura e essas faixas ficam fora da vista; a miniatura cobre a tela preta até o vídeo tocar. Por quê: pedido do usuário, aprovado para todos os vídeos do site.

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 600 640" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, Menlo, monospace">
+<defs>
+<pattern id="brick" width="28" height="14" patternUnits="userSpaceOnUse"><rect width="28" height="14" fill="#16314a"/><path d="M0 0H28M0 7H28M7 0V7M21 7V14" stroke="#2f5a80" stroke-width="1"/></pattern>
+<pattern id="conc" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#14293d"/><circle cx="2" cy="3" r=".9" fill="#5d8bb3"/><circle cx="7" cy="7" r="1.1" fill="#5d8bb3"/><path d="M5 1l1.5 2.5H3.5z" fill="#3f6d96"/></pattern>
+<pattern id="soil" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12M6 0V12" stroke="#2a4a68" stroke-width="1"/></pattern>
+<pattern id="ins" width="16" height="8" patternUnits="userSpaceOnUse"><path d="M0 4Q4 0 8 4T16 4" fill="none" stroke="#7cc4ff" stroke-width="1"/></pattern>
+</defs>
+<rect width="600" height="640" fill="#0d1c2b"/>
+<!-- solo -->
+<rect x="40" y="540" width="300" height="70" fill="url(#soil)"/>
+<!-- fundação -->
+<rect x="110" y="520" width="90" height="70" fill="url(#conc)" stroke="#9cc9ee" stroke-width="1.5"/>
+<!-- viga baldrame -->
+<rect x="130" y="495" width="50" height="30" fill="url(#conc)" stroke="#9cc9ee" stroke-width="1.5"/>
+<!-- piso -->
+<rect x="180" y="505" width="160" height="16" fill="url(#conc)" stroke="#9cc9ee"/>
+<rect x="180" y="499" width="160" height="6" fill="#7cc4ff" opacity=".55"/>
+<!-- parede -->
+<rect x="135" y="170" width="40" height="325" fill="url(#brick)" stroke="#9cc9ee" stroke-width="1.5"/>
+<rect x="129" y="170" width="6" height="325" fill="#5d8bb3"/><rect x="175" y="170" width="6" height="335" fill="#5d8bb3"/>
+<!-- janela -->
+<rect x="135" y="270" width="40" height="110" fill="#0d1c2b" stroke="#7cc4ff" stroke-width="1.5"/>
+<path d="M155 270V380" stroke="#7cc4ff" stroke-width="3"/>
+<rect x="125" y="380" width="60" height="9" fill="#9cc9ee"/>
+<!-- verga e contraverga -->
+<rect x="135" y="258" width="40" height="12" fill="url(#conc)" stroke="#9cc9ee"/>
+<!-- laje -->
+<rect x="135" y="150" width="230" height="20" fill="url(#conc)" stroke="#9cc9ee" stroke-width="1.5"/>
+<!-- impermeabilização + isolamento -->
+<rect x="175" y="140" width="190" height="10" fill="url(#ins)" stroke="#7cc4ff"/>
+<!-- platibanda -->
+<rect x="135" y="70" width="40" height="80" fill="url(#brick)" stroke="#9cc9ee" stroke-width="1.5"/>
+<path d="M127 66H183V74H127Z" fill="#c9e3f7"/>
+<!-- calha -->
+<path d="M180 120h30v20h-30" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+<!-- cotas -->
+<g stroke="#22c55e" fill="#22c55e" font-size="11">
+<path d="M90 170V505M84 170H96M84 505H96"/>
+<text x="78" y="340" stroke="none" text-anchor="middle" transform="rotate(-90 78 340)">2,80 PÉ-DIREITO</text>
+<path d="M135 610H175M135 604V616M175 604V616"/><text x="155" y="630" text-anchor="middle" stroke="none">0,15</text>
+</g>
+<!-- chamadas -->
+<g font-size="11" fill="#cfe6ff">
+<g stroke="#7cc4ff" fill="none"><path d="M183 70H260L280 58"/><path d="M210 128H290L300 118"/><path d="M300 145H330L350 132"/><path d="M175 330H300L320 316"/><path d="M185 384H300L320 372"/><path d="M300 513H360L380 498"/><path d="M200 560H360L380 546"/></g>
+<text x="284" y="56">RUFO METÁLICO</text>
+<text x="304" y="116">CALHA EM CHAPA GALV.</text>
+<text x="354" y="130">MANTA ASFÁLTICA 4mm</text>
+<text x="324" y="314">ALVENARIA 14cm</text>
+<text x="324" y="370">PEITORIL GRANITO</text>
+<text x="384" y="496">CONTRAPISO + PORCELANATO</text>
+<text x="384" y="544">SAPATA CORRIDA</text>
+</g>
+<text x="40" y="34" fill="#fff" font-size="15" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700">DET. 01 · CORTE DE PAREDE</text>
+<text x="40" y="52" fill="#7fa8cc" font-size="11">ESC. 1:20</text>
+</svg>

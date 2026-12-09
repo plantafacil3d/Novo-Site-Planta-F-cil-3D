@@ -6,6 +6,11 @@ export type EmbedOptions = {
    * `false` quando o vídeo abre depois de um clique do usuário e pode tocar com som.
    */
   mute?: boolean
+  /**
+   * Origem da página (`window.location.origin`). Liga a API do player do YouTube, para a página
+   * saber quando o vídeo começa a tocar (`postMessage`).
+   */
+  origem?: string
 }
 
 /**
@@ -22,6 +27,12 @@ function aplicarModoLimpo(params: URLSearchParams, mute: boolean): void {
   params.set('iv_load_policy', '3')
   params.set('disablekb', '1')
   params.set('playsinline', '1')
+}
+
+function ligarApi(params: URLSearchParams, origem: string | undefined): void {
+  if (!origem) return
+  params.set('enablejsapi', '1')
+  params.set('origin', origem)
 }
 
 const CODIGO_YOUTUBE = /^[A-Za-z0-9_-]{11}$/
@@ -73,6 +84,7 @@ export function embedDeVideo(url: string, options?: EmbedOptions): string {
       const params = new URLSearchParams()
       params.set('autoplay', '1')
       if (hideControls) aplicarModoLimpo(params, mute)
+      ligarApi(params, options?.origem)
       return `https://www.youtube.com/embed/${id}?${params.toString()}`
     }
     if (host === 'youtube.com') {
@@ -80,6 +92,7 @@ export function embedDeVideo(url: string, options?: EmbedOptions): string {
       const params = new URLSearchParams()
       params.set('autoplay', '1')
       if (hideControls) aplicarModoLimpo(params, mute)
+      ligarApi(params, options?.origem)
       return `https://www.youtube.com/embed/${id}?${params.toString()}`
     }
     if (host === 'vimeo.com') {

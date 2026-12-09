@@ -45,6 +45,17 @@ export function Facebook(props: BrandIconProps) {
   )
 }
 
+// Mesmo desenho que o Lucide tinha antes de retirar as marcas (traço, como as outras daqui).
+export function LinkedIn(props: BrandIconProps) {
+  return (
+    <BrandSvg {...props}>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </BrandSvg>
+  )
+}
+
 // "G" nas cores oficiais do Google: única marca que aparece com cor própria em vez de
 // `currentColor` — é a que as diretrizes do Google pedem para botões de login, para ficar
 // reconhecível (as outras marcas deste arquivo seguem o traço mono do site).

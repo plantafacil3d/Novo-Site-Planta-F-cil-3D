@@ -22,6 +22,8 @@ import {
   CloudDownload,
   CookingPot,
   Copy,
+  Download,
+  Eye,
   FilePen,
   FileText,
   FolderOpen,
@@ -41,6 +43,7 @@ import {
   LockOpen,
   LogOut,
   MapPin,
+  Mail,
   Maximize,
   Menu,
   Minus,
@@ -90,7 +93,7 @@ import {
 import type { ComponentType, SVGProps } from 'react'
 
 import { cn } from './cn'
-import { Facebook, Google, Instagram, WhatsApp, YouTube } from './icons/brand'
+import { Facebook, Google, Instagram, LinkedIn, WhatsApp, YouTube } from './icons/brand'
 import {
   FlagBR,
   FlagCN,
@@ -129,6 +132,8 @@ const icons = {
   'cloud-download': CloudDownload,
   'cooking-pot': CookingPot,
   copy: Copy,
+  download: Download,
+  eye: Eye,
   dashboard: LayoutDashboard,
   'file-pen': FilePen,
   folder: FolderOpen,
@@ -148,6 +153,7 @@ const icons = {
   'lock-open': LockOpen,
   'log-out': LogOut,
   'map-pin': MapPin,
+  mail: Mail,
   maximize: Maximize,
   menu: Menu,
   minus: Minus,
@@ -195,6 +201,7 @@ const icons = {
   facebook: Facebook,
   google: Google,
   instagram: Instagram,
+  linkedin: LinkedIn,
   whatsapp: WhatsApp,
   youtube: YouTube,
   'flag-us': FlagUS,

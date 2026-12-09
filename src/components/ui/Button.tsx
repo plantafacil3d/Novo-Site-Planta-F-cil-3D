@@ -39,6 +39,8 @@ type BaseProps = VariantProps<typeof buttonStyles> & {
   /** Ícone à esquerda. A variante `whatsapp` já usa o ícone do WhatsApp. */
   iconLeft?: IconName
   loading?: boolean
+  /** Aviso "abre em nova aba" lido por leitores de tela, para páginas em outro idioma. */
+  avisoNovaAba?: string
 }
 
 type ButtonAsButton = BaseProps & ComponentProps<'button'> & { href?: undefined }
@@ -55,6 +57,7 @@ export function Button({
   iconLeft,
   iconRight,
   loading,
+  avisoNovaAba = '(abre em uma nova aba)',
   className,
   children,
   ...props
@@ -85,7 +88,7 @@ export function Button({
           {...anchorProps}
         >
           {content}
-          <span className="sr-only">(abre em uma nova aba)</span>
+          <span className="sr-only">{avisoNovaAba}</span>
         </a>
       )
     }

@@ -19,6 +19,17 @@ type LightboxProps = {
   label: string
   /** Com isto, aparece o botão de compartilhar no canto inferior direito. Sem, fica sem o botão. */
   compartilhar?: DadosDeCompartilhamento
+  /** Textos da interface, para páginas em outro idioma (ex.: o portfólio em inglês). */
+  textos?: Partial<TextosDoLightbox>
+}
+
+type TextosDoLightbox = { anterior: string; proxima: string; de: string; fechar: string }
+
+const TEXTOS_PADRAO: TextosDoLightbox = {
+  anterior: 'Foto anterior',
+  proxima: 'Próxima foto',
+  de: 'de',
+  fechar: 'Fechar',
 }
 
 /** Visualizador de fotos em tela cheia, com setas do teclado e contador. */
@@ -29,7 +40,9 @@ export function Lightbox({
   onClose,
   label,
   compartilhar,
+  textos,
 }: LightboxProps) {
+  const texto = { ...TEXTOS_PADRAO, ...textos }
   // A pré-carga da próxima foto só começa depois da primeira interação (seta ou teclado): quem só
   // abre a foto e olha não baixa nada além dela. Volta a zero ao fechar.
   const [interagiu, setInteragiu] = useState(false)
@@ -60,7 +73,13 @@ export function Lightbox({
   }
 
   return (
-    <Modal open={index !== null} onClose={fechar} label={label} immersive>
+    <Modal
+      open={index !== null}
+      onClose={fechar}
+      label={label}
+      labelFechar={texto.fechar}
+      immersive
+    >
       {current && index !== null && (
         <div className="relative h-full" onKeyDown={handleKeyDown}>
           {/* Sem caixa de proporção fixa: a foto cresce até encostar na altura ou na largura da tela,
@@ -110,8 +129,8 @@ export function Lightbox({
             <SetasDoVisualizador
               aoAnterior={() => go(-1)}
               aoProxima={() => go(1)}
-              labelAnterior="Foto anterior"
-              labelProxima="Próxima foto"
+              labelAnterior={texto.anterior}
+              labelProxima={texto.proxima}
             />
           )}
 
@@ -127,7 +146,7 @@ export function Lightbox({
             aria-live="polite"
             className="absolute top-2 left-1/2 flex h-11 -translate-x-1/2 items-center rounded-sm bg-inverse/70 px-3 text-sm font-medium text-fg-inverse"
           >
-            {index + 1} de {total}
+            {index + 1} {texto.de} {total}
           </p>
         </div>
       )}
