@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '../ui/cn'
+import { Icon } from '../ui/Icon'
 import { Modal } from '../ui/Modal'
 import { Foto } from './Foto'
 import { codigoDoYoutube, embedDeVideo, miniaturaDoYoutube } from './videoEmbed'
@@ -67,7 +68,8 @@ export function VisualizadorDeVideo({
  * Player do YouTube sem o título e a logo por cima. O YouTube desenha os dois no topo e no pé do
  * player, por alguns segundos, e não deixa desligar. Por isso o player é mais alto que a moldura:
  * o vídeo 16:9 fica no meio, e as faixas pretas de cima e de baixo (onde ficam título e logo) ficam
- * fora da moldura, escondidas. Até o vídeo começar a tocar, a miniatura cobre a tela preta.
+ * fora da moldura, escondidas. Até o vídeo começar a tocar, a miniatura (escurecida, com o círculo
+ * de carregando) cobre a tela preta.
  */
 function PlayerDoYoutube({ src, codigo, label }: { src: string; codigo: string; label: string }) {
   const quadro = useRef<HTMLIFrameElement>(null)
@@ -138,6 +140,11 @@ function PlayerDoYoutube({ src, codigo, label }: { src: string; codigo: string; 
           className="object-cover"
           onError={() => setMiniatura(miniaturaDoYoutube(codigo, 'reserva'))}
         />
+        {/* Capa escurecida + círculo girando: sem isso, a capa parada parecia uma foto enquanto o
+            YouTube carrega. Somem junto com a capa quando o vídeo começa a tocar. */}
+        <div className="absolute inset-0 grid place-items-center bg-inverse/40">
+          <Icon name="loader" className="size-10 text-fg-inverse motion-safe:animate-spin" />
+        </div>
       </div>
     </div>
   )
